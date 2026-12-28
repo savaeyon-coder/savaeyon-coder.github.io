@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVAELYON — Strumenti Excel Professionali senza Macro</title>
+  <meta name="description" content="Strumenti Excel (.xlsx) professionali senza macro VBA per freelance, studi e PMI. Formule verificate, consegna diretta con pagamento in USDC (Base, Polygon, Solana)." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #121722;
+      --card: #161c29;
+      --card-border: #252f45;
+      --text: #e8edf5;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --radius: 14px;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.12), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #7db4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 47, 69, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #08101c;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid rgba(37, 47, 69, 0.55);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+    .btn-secondary:hover { border-color: #3d4d70; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .pillar strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .pillar span {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Product cards */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .product-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 24px;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .tag-ready {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .tag-service {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+    .product-title h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .product-title p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .price-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 210px;
+      text-align: right;
+    }
+    .price-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+    .price-box .btn { width: 100%; padding: 10px 14px; font-size: 0.9rem; }
+
+    /* Gallery */
+    .gallery-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .thumb {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+    .thumb:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .thumb-img-wrap {
+      aspect-ratio: 16 / 10;
+      background: #0d111a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .thumb-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .thumb-cap strong { color: var(--text); font-weight: 600; }
+
+    /* Grid details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .detail-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .detail-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .detail-box ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .detail-box li {
+      font-size: 0.89rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .detail-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .detail-box.limits {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--bg-soft));
+    }
+    .detail-box.limits li::before { color: var(--amber); }
+
+    .sheets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sheet-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #0d121d;
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+    }
+
+    /* Checkout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .wallet-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .wallet-head h3 { font-size: 1.05rem; }
+    .net-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      background: #0b0f18;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      color: #e2e8f0;
+      margin: 12px 0;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn.copied { background: var(--emerald); color: #052016; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .step h4 { font-size: 0.96rem; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted); }
+
+    .notice {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(37, 47, 69, 0.6);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1100px;
+      max-height: 92vh;
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lightbox-body {
+      overflow: auto;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      background: #0a0d14;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Bilingual toggle */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="it"] { display: none; }
+    body.lang-en [data-lang="en"] { display: revert; }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .price-box { width: 100%; text-align: left; }
+      .product-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>SAVAELYON</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#dp-003">
+          <span data-lang="it">DP-003 Preventivatore</span>
+          <span data-lang="en">DP-003 Quote &amp; Tracker</span>
+        </a>
+        <a href="#svc-com-01">
+          <span data-lang="it">SVC-COM-01 Cashflow</span>
+          <span data-lang="en">SVC-COM-01 Cashflow</span>
+        </a>
+        <a href="#acquista">
+          <span data-lang="it">Acquista in USDC</span>
+          <span data-lang="en">Buy with USDC</span>
+        </a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-it" type="button" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span data-lang="it">Excel .xlsx senza macro · Consegna diretta in USDC</span>
+          <span data-lang="en">Macro-free Excel .xlsx · Direct USDC Delivery</span>
+        </div>
+        <h1>
+          <span data-lang="it">Strumenti Excel professionali, pronti all'uso, senza macro VBA e senza abbonamenti.</span>
+          <span data-lang="en">Professional Excel tools, ready to use, zero VBA macros and zero subscriptions.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="it">Fogli di calcolo operativi progettati per freelance, studi e piccole attività: formule native verificate, controlli automatici sugli inserimenti e limiti dichiarati con trasparenza.</span>
+          <span data-lang="en">Operational spreadsheets built for freelancers, studios, and small businesses: verified native formulas, automatic input checks, and transparently documented limits.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#dp-003">
+            <span data-lang="it">Scopri DP-003 (14,90 USDC)</span>
+            <span data-lang="en">Explore DP-003 (14.90 USDC)</span>
+          </a>
+          <a class="btn btn-secondary" href="#svc-com-01">
+            <span data-lang="it">Dashboard su misura (149 USDC)</span>
+            <span data-lang="en">Custom Dashboard (149 USDC)</span>
+          </a>
+          <a class="btn btn-secondary" href="#acquista">
+            <span data-lang="it">Come acquistare in USDC</span>
+            <span data-lang="en">How to pay in USDC</span>
+          </a>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>
+              <span data-lang="it">Zero macro VBA</span>
+              <span data-lang="en">Zero VBA macros</span>
+            </strong>
+            <span>
+              <span data-lang="it">Solo formule native .xlsx: nessun blocco di sicurezza, facili da ispezionare.</span>
+              <span data-lang="en">Pure native .xlsx formulas: no macro security warnings, easy to inspect.</span>
+            </span>
+          </div>
+          <div class="pillar">
+            <strong>
+              <span data-lang="it">Formule controllate</span>
+              <span data-lang="en">Verified formulas</span>
+            </strong>
+            <span>
+              <span data-lang="it">Valori in cache presenti, controlli per riga e zero errori #REF!, #NAME?, #VALUE! o #DIV/0!.</span>
+              <span data-lang="en">Cached formula values included, per-row checks, zero #REF!, #NAME?, #VALUE! or #DIV/0! errors.</span>
+            </span>
+          </div>
+          <div class="pillar">
+            <strong>
+              <span data-lang="it">Pagamento diretto USDC</span>
+              <span data-lang="en">Direct USDC checkout</span>
+            </strong>
+            <span>
+              <span data-lang="it">Base, Polygon o Solana. Verifica on-chain e consegna del pacchetto via email.</span>
+              <span data-lang="en">Base, Polygon, or Solana. On-chain verification and direct email delivery.</span>
+            </span>
+          </div>
+          <div class="pillar">
+            <strong>
+              <span data-lang="it">Trasparenza totale</span>
+              <span data-lang="en">Full transparency</span>
+            </strong>
+            <span>
+              <span data-lang="it">Ogni scheda indica esattamente cosa è incluso e quali sono i limiti noti.</span>
+              <span data-lang="en">Every product lists exact features, file contents, and known limitations.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="prodotti">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <span data-lang="it">Catalogo SAVAELYON</span>
+            <span data-lang="en">SAVAELYON Catalog</span>
+          </div>
+          <h2>
+            <span data-lang="it">Prodotti digitali e servizi su misura</span>
+            <span data-lang="en">Digital products &amp; bespoke services</span>
+          </h2>
+          <p>
+            <span data-lang="it">Tutti gli strumenti sono in lingua italiana e in formato Excel (.xlsx). Scegli il template pronto all'uso oppure richiedi una dashboard cashflow costruita sulle tue categorie.</span>
+            <span data-lang="en">All spreadsheets are currently provided in Italian in standard Excel (.xlsx) format. Pick the ready-to-use template or order a custom cashflow dashboard tailored to your categories.</span>
+          </p>
+        </div>
+
+        <!-- DP-003 -->
+        <article class="product-card" id="dp-003">
+          <div class="product-top">
+            <div class="product-title">
+              <div class="product-tags">
+                <span class="tag tag-ready">
+                  <span data-lang="it">Prodotto digitale · Consegna immediata dopo verifica TX</span>
+                  <span data-lang="en">Digital Product · Delivered after TX verification</span>
+                </span>
+                <span class="tag">DP-003 v1.3</span>
+                <span class="tag">10 <span data-lang="it">schede</span><span data-lang="en">tabs</span> · .xlsx</span>
+              </div>
+              <h3>
+                <span data-lang="it">DP-003 v1.3 — Preventivatore &amp; Tracker Commesse Excel</span>
+                <span data-lang="en">DP-003 v1.3 — Quote Builder &amp; Job Tracker for Excel</span>
+              </h3>
+              <p>
+                <span data-lang="it">Un unico foglio Excel (.xlsx, senza macro) in italiano per freelance e studi: crea preventivi multi-voce stampabili in A4, registra le ore di lavoro per commessa e confronta subito il consuntivo (ore × tariffa) con quanto preventivato.</span>
+                <span data-lang="en">An all-in-one macro-free Excel workbook (.xlsx, Italian UI) for freelancers and studios: build multi-line A4 printable quotes, log billable hours per project, and compare actuals (hours × rate) against accepted quotes.</span>
+              </p>
+            </div>
+            <div class="price-box">
+              <div class="price-value">14,90 USDC</div>
+              <div class="price-note">
+                <span data-lang="it">Acquisto una tantum · Codice: DP-003</span>
+                <span data-lang="en">One-time purchase · Code: DP-003</span>
+              </div>
+              <a class="btn btn-primary" href="#acquista">
+                <span data-lang="it">Acquista DP-003</span>
+                <span data-lang="en">Buy DP-003</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div class="gallery-title">
+            <span data-lang="it">Anteprime reali del foglio v1.3 (clicca per ingrandire)</span>
+            <span data-lang="en">Real v1.3 workbook previews (click to enlarge)</span>
+          </div>
+          <div class="gallery">
+            <button type="button" class="thumb" onclick="openLightbox('assets/preview-preventivo.png', 'DP-003 v1.3 — Modello Preventivo A4 (8_Modello_Preventivo)')">
+              <div class="thumb-img-wrap">
+                <img src="assets/preview-preventivo.png" alt="Anteprima Modello Preventivo A4 DP-003 v1.3" loading="lazy" />
+              </div>
+              <div class="thumb-cap">
+                <strong><span data-lang="it">Modello Preventivo A4</span><span data-lang="en">A4 Printable Quote</span></strong>
+                <span>8_Modello_Preventivo</span>
+              </div>
+            </button>
+
+            <button type="button" class="thumb" onclick="openLightbox('assets/preview-tracker.png', 'DP-003 v1.3 — Tracker & Consuntivo Commesse (6_Consuntivo)')">
+              <div class="thumb-img-wrap">
+                <img src="assets/preview-tracker.png" alt="Anteprima Tracker e Consuntivo Commesse DP-003 v1.3" loading="lazy" />
+              </div>
+              <div class="thumb-cap">
+                <strong><span data-lang="it">Consuntivo Commesse</span><span data-lang="en">Job Actuals Tracker</span></strong>
+                <span>6_Consuntivo</span>
+              </div>
+            </button>
+
+            <button type="button" class="thumb" onclick="openLightbox('assets/preview-dashboard.png', 'DP-003 v1.3 — Dashboard Indicatori e Grafici (7_Dashboard)')">
+              <div class="thumb-img-wrap">
+                <img src="assets/preview-dashboard.png" alt="Anteprima Dashboard DP-003 v1.3" loading="lazy" />
+              </div>
+              <div class="thumb-cap">
+                <strong><span data-lang="it">Dashboard &amp; Grafici</span><span data-lang="en">Dashboard &amp; Charts</span></strong>
+                <span>7_Dashboard</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>
+                <span data-lang="it">Cosa include il pacchetto</span>
+                <span data-lang="en">What's in the package</span>
+              </h4>
+              <ul>
+                <li>
+                  <span data-lang="it"><strong>File pulito pronto all'uso</strong>: <code>DP-003_Preventivatore_Tracker_Commesse_PULITO_v1.3.xlsx</code>.</span>
+                  <span data-lang="en"><strong>Clean ready-to-use file</strong>: <code>DP-003_Preventivatore_Tracker_Commesse_PULITO_v1.3.xlsx</code>.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>File dimostrativo con dati fittizi</strong> (4 clienti, 5 commesse, 6 preventivi di esempio): <code>…_ESEMPIO_v1.3.xlsx</code>.</span>
+                  <span data-lang="en"><strong>Demo workbook with fictitious data</strong> (4 clients, 5 jobs, 6 sample quotes): <code>…_ESEMPIO_v1.3.xlsx</code>.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>File LEGGIMI</strong> con struttura delle schede, istruzioni d'uso e limiti noti.</span>
+                  <span data-lang="en"><strong>README guide</strong> with tab structure, usage notes, and known limits.</span>
+                </li>
+                <li>
+                  <span data-lang="it">Controlli automatici per riga con 18 convalide dati in italiano, sconti tramite prezzo negativo e 2 grafici in Dashboard.</span>
+                  <span data-lang="en">Automatic per-row checks with 18 Italian data validations, negative-price discount lines, and 2 Dashboard charts.</span>
+                </li>
+              </ul>
+              <div class="sheets-list">
+                <span class="sheet-pill">0_Istruzioni</span>
+                <span class="sheet-pill">1_Impostazioni</span>
+                <span class="sheet-pill">2_Clienti</span>
+                <span class="sheet-pill">3_Commesse</span>
+                <span class="sheet-pill">4a_Preventivi</span>
+                <span class="sheet-pill">4b_Righe_Preventivo</span>
+                <span class="sheet-pill">5_Registro_Ore</span>
+                <span class="sheet-pill">6_Consuntivo</span>
+                <span class="sheet-pill">7_Dashboard</span>
+                <span class="sheet-pill">8_Modello_Preventivo</span>
+              </div>
+            </div>
+
+            <div class="detail-box limits">
+              <h4>
+                <span data-lang="it">Limiti noti (dichiarati con trasparenza)</span>
+                <span data-lang="en">Known limitations (stated transparently)</span>
+              </h4>
+              <ul>
+                <li>
+                  <span data-lang="it"><strong>Nessun calcolo fiscale</strong>: non calcola imposte, contributi o IVA e non sostituisce un commercialista o un gestionale/CRM.</span>
+                  <span data-lang="en"><strong>No tax engine</strong>: does not compute taxes, social contributions, or VAT, and does not replace an accountant or CRM.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Capienze massime</strong>: 200 clienti, 200 commesse, 200 preventivi, 1.000 righe di preventivo, 2.000 righe di registro ore.</span>
+                  <span data-lang="en"><strong>Capacity limits</strong>: 200 clients, 200 jobs, 200 quotes, 1,000 quote lines, 2,000 time-log entries.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Stampa preventivo A4</strong>: visualizza fino a 20 righe (il totale del preventivo include comunque tutte le righe inserite).</span>
+                  <span data-lang="en"><strong>A4 quote print sheet</strong>: displays up to 20 line items (the quote total still sums all entered lines).</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Confronto consuntivo</strong>: confronta le ore registrate rispetto ai preventivi in stato «Accettato».</span>
+                  <span data-lang="en"><strong>Actual vs. quoted</strong>: compares logged hours against quotes marked «Accettato» (Accepted).</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Compatibilità</strong>: file ricalcolato su LibreOffice con cache formule completa e protezione fogli senza password; verifica dal vivo su Excel desktop/web, Google Fogli e mobile non ancora registrata.</span>
+                  <span data-lang="en"><strong>Compatibility</strong>: recalculated in LibreOffice with cached formula values and password-free sheet protection; live check on Excel desktop/web, Google Sheets, and mobile not yet recorded.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- SVC-COM-01 -->
+        <article class="product-card" id="svc-com-01">
+          <div class="product-top">
+            <div class="product-title">
+              <div class="product-tags">
+                <span class="tag tag-service">
+                  <span data-lang="it">Servizio su misura · Pacchetto Standard</span>
+                  <span data-lang="en">Custom Service · Standard Package</span>
+                </span>
+                <span class="tag">SVC-COM-01</span>
+                <span class="tag">6 <span data-lang="it">schede</span><span data-lang="en">tabs</span> · 5 <span data-lang="it">giorni lav.</span><span data-lang="en">business days</span></span>
+              </div>
+              <h3>
+                <span data-lang="it">SVC-COM-01 — Dashboard Cashflow &amp; Budget Excel su misura</span>
+                <span data-lang="en">SVC-COM-01 — Custom Cashflow &amp; Budget Excel Dashboard</span>
+              </h3>
+              <p>
+                <span data-lang="it">Un cruscotto Excel (.xlsx, senza macro, in italiano e in euro, importabile in Google Fogli) costruito sulle tue categorie di entrata e uscita per controllare mese per mese saldo effettivo, budget, saldo previsto e autonomia di liquidità.</span>
+                <span data-lang="en">A bespoke macro-free Excel workbook (.xlsx, Italian UI, EUR, Google Sheets compatible) configured around your income and expense categories to track monthly cashflow, budget variance, projected balance, and liquidity runway.</span>
+              </p>
+            </div>
+            <div class="price-box">
+              <div class="price-value">149 USDC</div>
+              <div class="price-note">
+                <span data-lang="it">Pacchetto Standard · Codice: SVC-COM-01</span>
+                <span data-lang="en">Standard Package · Code: SVC-COM-01</span>
+              </div>
+              <a class="btn btn-primary" href="#acquista">
+                <span data-lang="it">Ordina SVC-COM-01</span>
+                <span data-lang="en">Order SVC-COM-01</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>
+                <span data-lang="it">Struttura inclusa (Pacchetto Standard)</span>
+                <span data-lang="en">Included structure (Standard Package)</span>
+              </h4>
+              <ul>
+                <li>
+                  <span data-lang="it"><strong>6 schede personalizzate</strong> sulle tue voci: istruzioni, impostazioni (saldo iniziale, soglia di allerta, mesi effettivi), categorie con budget mensile, movimenti Effettivo/Previsto, riepilogo 12 mesi e Dashboard con 2 grafici.</span>
+                  <span data-lang="en"><strong>6 tailored tabs</strong>: instructions, settings (opening balance, alert threshold, actual months), categories with monthly budgets, Actual/Forecast ledger, 12-month summary, and Dashboard with 2 charts.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Controlli automatici integrati</strong>: «Controllo riga», «Righe da verificare» e «Controllo coerenza»; eventuali righe anomale sono segnalate ed escluse dai totali.</span>
+                  <span data-lang="en"><strong>Built-in data integrity checks</strong>: row validation, flagged rows counter, and consistency checks; flagged rows are excluded from totals until fixed.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Consegna e revisione</strong>: 5 giorni lavorativi dal ricevimento del brief completo; include 1 revisione entro il perimetro del brief, file d'esempio con dati fittizi e nota d'uso breve.</span>
+                  <span data-lang="en"><strong>Turnaround &amp; revision</strong>: 5 business days from complete brief; includes 1 revision within scope, a fictitious-data demo file, and a concise usage note.</span>
+                </li>
+              </ul>
+              <div class="sheets-list">
+                <span class="sheet-pill">1_Istruzioni</span>
+                <span class="sheet-pill">2_Impostazioni</span>
+                <span class="sheet-pill">3_Categorie</span>
+                <span class="sheet-pill">4_Movimenti</span>
+                <span class="sheet-pill">5_Riepilogo</span>
+                <span class="sheet-pill">6_Dashboard</span>
+              </div>
+            </div>
+
+            <div class="detail-box limits">
+              <h4>
+                <span data-lang="it">Ambito, esclusioni e limiti noti</span>
+                <span data-lang="en">Scope, exclusions &amp; known limits</span>
+              </h4>
+              <ul>
+                <li>
+                  <span data-lang="it"><strong>Non include</strong>: calcoli fiscali, imposte, contributi, IVA o scadenze; macro VBA, API o collegamenti bancari automatici.</span>
+                  <span data-lang="en"><strong>Not included</strong>: tax, VAT, or payroll calculations; VBA macros, APIs, or automated bank feeds.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Esclusioni</strong>: pulizia o migrazione di fogli esistenti, guida PDF dedicata e aggiornamenti successivi alla consegna.</span>
+                  <span data-lang="en"><strong>Exclusions</strong>: cleanup/migration of legacy spreadsheets, standalone PDF manual, or post-delivery updates.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Capienza standard</strong>: fino a 20 categorie e 200 movimenti; il campo «Mesi effettivi» va aggiornato manualmente.</span>
+                  <span data-lang="en"><strong>Standard capacity</strong>: up to 20 categories and 200 transactions; the «Actual months» parameter is updated manually.</span>
+                </li>
+                <li>
+                  <span data-lang="it"><strong>Inserimento dati</strong>: importi positivi numerici e date reali; la convalida Excel non blocca dati incollati, ma i controlli automatici li evidenziano subito.</span>
+                  <span data-lang="en"><strong>Data entry</strong>: positive numeric amounts and valid dates; pasted data bypasses native Excel dropdowns but is immediately caught by row checks.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHECKOUT USDC -->
+    <section id="acquista">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">
+            <span data-lang="it">Checkout diretto · Zero intermediari</span>
+            <span data-lang="en">Direct Checkout · Zero Middlemen</span>
+          </div>
+          <h2>
+            <span data-lang="it">Acquista in USDC (Base / Polygon / Solana)</span>
+            <span data-lang="en">Buy with USDC (Base / Polygon / Solana)</span>
+          </h2>
+          <p>
+            <span data-lang="it">Invia l'importo esatto in USDC sull'indirizzo della rete che preferisci, poi invia l'hash della transazione a <strong>savaeyon@gmail.com</strong> per la verifica on-chain e la consegna del pacchetto.</span>
+            <span data-lang="en">Send the exact USDC amount to your preferred network address below, then email your transaction hash to <strong>savaeyon@gmail.com</strong> for on-chain verification and delivery.</span>
+          </p>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="wallet-card">
+            <div class="wallet-head">
+              <h3>USDC — Base / Polygon (EVM)</h3>
+              <span class="net-pill">Base · Polygon</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--muted);">
+              <span data-lang="it">Indirizzo EVM compatibile con <strong>USDC su Base</strong> e <strong>USDC su Polygon</strong>.</span>
+              <span data-lang="en">EVM address compatible with <strong>USDC on Base</strong> and <strong>USDC on Polygon</strong>.</span>
+            </p>
+            <div class="wallet-addr" id="addr-evm">0xd503F3057419eF3117bfE0C1C1c4182d04484857</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-evm', this)">
+                <span data-lang="it">Copia indirizzo EVM</span>
+                <span data-lang="en">Copy EVM address</span>
+              </button>
+              <span style="font-size:0.8rem;color:var(--muted);">DP-003: 14.90 · SVC-COM-01: 149</span>
+            </div>
+          </div>
+
+          <div class="wallet-card">
+            <div class="wallet-head">
+              <h3>USDC — Solana</h3>
+              <span class="net-pill">Solana SPL</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--muted);">
+              <span data-lang="it">Indirizzo nativo Solana per <strong>USDC (SPL)</strong>.</span>
+              <span data-lang="en">Native Solana address for <strong>USDC (SPL)</strong>.</span>
+            </p>
+            <div class="wallet-addr" id="addr-sol">3gpNRr4pZqwpsXW6Ta1sFhJxSfdC824foT99fKM6ZEGp</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-sol', this)">
+                <span data-lang="it">Copia indirizzo Solana</span>
+                <span data-lang="en">Copy Solana address</span>
+              </button>
+              <span style="font-size:0.8rem;color:var(--muted);">DP-003: 14.90 · SVC-COM-01: 149</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>
+              <span data-lang="it">Invia l'importo esatto in USDC</span>
+              <span data-lang="en">Send the exact USDC amount</span>
+            </h4>
+            <p>
+              <span data-lang="it">Trasferisci <strong>14,90 USDC</strong> per <code>DP-003</code> oppure <strong>149 USDC</strong> per <code>SVC-COM-01</code> su Base, Polygon o Solana.</span>
+              <span data-lang="en">Transfer <strong>14.90 USDC</strong> for <code>DP-003</code> or <strong>149 USDC</strong> for <code>SVC-COM-01</code> on Base, Polygon, or Solana.</span>
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>
+              <span data-lang="it">Invia TX hash via email</span>
+              <span data-lang="en">Email your TX hash</span>
+            </h4>
+            <p>
+              <span data-lang="it">Scrivi a <a href="mailto:savaeyon@gmail.com?subject=Ordine%20SAVAELYON%20-%20Codice%20Prodotto&body=Codice%20prodotto%20(DP-003%20o%20SVC-COM-01)%3A%0ARete%20(Base%20%2F%20Polygon%20%2F%20Solana)%3A%0ATX%20hash%3A%0AEmail%20di%20consegna%3A%0ANote%20%2F%20Brief%20(per%20SVC-COM-01)%3A">savaeyon@gmail.com</a> indicando codice prodotto, rete e TX hash della transazione.</span>
+              <span data-lang="en">Email <a href="mailto:savaeyon@gmail.com?subject=SAVAELYON%20Order%20-%20Product%20Code&body=Product%20code%20(DP-003%20or%20SVC-COM-01)%3A%0ANetwork%20(Base%20%2F%20Polygon%20%2F%20Solana)%3A%0ATX%20hash%3A%0ADelivery%20email%3A%0ANotes%20%2F%20Brief%20(for%20SVC-COM-01)%3A">savaeyon@gmail.com</a> with your product code, network, and transaction hash.</span>
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>
+              <span data-lang="it">Verifica on-chain e consegna</span>
+              <span data-lang="en">On-chain verification &amp; delivery</span>
+            </h4>
+            <p>
+              <span data-lang="it">Verifichiamo la transazione su blockchain e ti inviamo via email il pacchetto completo di <code>DP-003</code>, oppure avviamo subito la raccolta brief per <code>SVC-COM-01</code>.</span>
+              <span data-lang="en">We verify the transaction on-chain and deliver your complete <code>DP-003</code> package by email, or kick off your custom brief for <code>SVC-COM-01</code>.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span data-lang="it"><strong>Avviso importante:</strong> invia esclusivamente <strong>USDC</strong> sulle reti supportate (Base, Polygon o Solana). I file consegnati sono strumenti operativi di organizzazione e controllo: non costituiscono consulenza fiscale, legale o finanziaria. Per domande prima dell'acquisto scrivi a <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span>
+          <span data-lang="en"><strong>Important notice:</strong> send only <strong>USDC</strong> on supported networks (Base, Polygon, or Solana). Delivered spreadsheets are operational organization tools and do not constitute tax, legal, or financial advice. For pre-purchase questions, contact <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 SAVAELYON · <span data-lang="it">Strumenti Excel professionali senza macro</span><span data-lang="en">Macro-free professional Excel tools</span></div>
+      <div>
+        <span data-lang="it">Contatto consegne e supporto:</span>
+        <span data-lang="en">Delivery &amp; support contact:</span>
+        <a href="mailto:savaeyon@gmail.com">savaeyon@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <strong id="lightbox-title">Anteprima</strong>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Anteprima prodotto" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    function copyAddr(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const origHtml = btn.innerHTML;
+      const done = () => {
+        btn.classList.add('copied');
+        const isEn = document.body.classList.contains('lang-en');
+        btn.textContent = isEn ? 'Copied!' : 'Copiato!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = origHtml;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
