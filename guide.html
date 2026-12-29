@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide gratuite: preventivi, ore e cashflow per freelance | SAVAELYON</title>
+  <meta name="description" content="Guide pratiche e gratuite per freelance e piccoli studi: come calcolare il prezzo di un preventivo, seguire ore e margine di una commessa, fare una previsione di cassa a 12 mesi." />
+  <link rel="canonical" href="https://savaeyon-coder.github.io/guide.html" />
+  <style>
+    :root { --bg:#0b0e14; --bg-soft:#121722; --card:#161c29; --card-border:#252f45; --text:#e8edf5; --muted:#9aa7bd; --accent:#3b82f6; --accent-hover:#2563eb; --emerald:#10b981; --radius:14px; --maxw:860px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif; background:radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.12), transparent 60%), var(--bg); color:var(--text); line-height:1.65; }
+    a { color:#7db4ff; text-decoration:none; } a:hover { text-decoration:underline; }
+    .container { max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; background:rgba(11,14,20,0.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(37,47,69,0.7); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:16px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; color:var(--text); }
+    .nav-links { display:flex; gap:18px; font-size:0.95rem; }
+    .lang-btn { background:var(--bg-soft); color:var(--muted); border:1px solid var(--card-border); border-radius:8px; padding:4px 10px; cursor:pointer; }
+    .lang-btn.active { color:#fff; border-color:var(--accent); }
+    main { padding:40px 0 20px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.2; margin-bottom:14px; }
+    .lead { color:var(--muted); font-size:1.08rem; margin-bottom:28px; }
+    article { background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius); padding:26px 24px; margin-bottom:22px; }
+    article h2 { font-size:1.35rem; margin-bottom:12px; }
+    article h3 { font-size:1.05rem; margin:16px 0 6px; color:#cfe0ff; }
+    article p, article li { color:#d5ddec; }
+    article ul, article ol { padding-left:22px; margin:6px 0 10px; }
+    article li { margin-bottom:4px; }
+    .formula { background:var(--bg-soft); border-left:3px solid var(--accent); padding:10px 14px; border-radius:8px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.92rem; margin:10px 0; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.93rem; }
+    th, td { border:1px solid var(--card-border); padding:7px 9px; text-align:left; }
+    th { background:var(--bg-soft); }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; }
+    .cta:hover { background:var(--accent-hover); text-decoration:none; }
+    .note { color:var(--muted); font-size:0.9rem; margin-top:8px; }
+    footer { border-top:1px solid var(--card-border); padding:22px 0; color:var(--muted); font-size:0.9rem; margin-top:20px; }
+    [data-lang="en"] { display:none; }
+    body.lang-en [data-lang="it"] { display:none; }
+    body.lang-en [data-lang="en"] { display:revert; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">SAVAELYON</a>
+      <nav class="nav-links">
+        <a href="./#dp-003">DP-003</a>
+        <a href="./#svc-com-01">SVC-COM-01</a>
+        <a href="./#acquista"><span data-lang="it">Acquista</span><span data-lang="en">Buy</span></a>
+      </nav>
+      <div role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-it" type="button" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div data-lang="it">
+      <h1>Guide gratuite per freelance e piccoli studi</h1>
+      <p class="lead">Tre guide pratiche su preventivi, controllo delle commesse e previsione di cassa. Puoi applicarle con qualsiasi foglio di calcolo, anche uno creato da zero. Nessun link di affiliazione.</p>
+
+      <article id="preventivo">
+        <h2>1. Come calcolare il prezzo di un preventivo</h2>
+        <p>Un preventivo sostenibile parte dal costo reale del tuo tempo, non dal prezzo che immagini accetti il cliente.</p>
+        <h3>Passo 1 — Tariffa oraria minima</h3>
+        <div class="formula">tariffa minima = (costi fissi annui + reddito netto desiderato + imposte e contributi stimati) / ore fatturabili annue</div>
+        <p>Le ore fatturabili sono solo quelle lavorate per i clienti: togli ferie, amministrazione, ricerca clienti e formazione. Spesso sono il 50–65% delle ore lavorate.</p>
+        <h3>Passo 2 — Stima delle ore per voce</h3>
+        <p>Dividi il lavoro in voci (analisi, produzione, revisioni, consegna) e stima le ore di ciascuna. Aggiungi un margine per imprevisti, di solito 10–20%.</p>
+        <h3>Passo 3 — Prezzo</h3>
+        <div class="formula">prezzo = Σ (ore stimate per voce × tariffa oraria) + costi esterni + margine imprevisti</div>
+        <h3>Esempio con dati fittizi</h3>
+        <table>
+          <tr><th>Voce</th><th>Ore</th><th>Tariffa</th><th>Importo</th></tr>
+          <tr><td>Analisi e brief</td><td>4</td><td>40 €</td><td>160 €</td></tr>
+          <tr><td>Produzione</td><td>18</td><td>40 €</td><td>720 €</td></tr>
+          <tr><td>Revisioni (2 giri)</td><td>4</td><td>40 €</td><td>160 €</td></tr>
+          <tr><td>Margine imprevisti 10%</td><td></td><td></td><td>104 €</td></tr>
+          <tr><td><strong>Totale</strong></td><td></td><td></td><td><strong>1.144 €</strong></td></tr>
+        </table>
+        <p>Scrivi sempre nel preventivo cosa è incluso, quante revisioni sono comprese, tempi, modalità di pagamento e validità dell'offerta.</p>
+        <p class="note">Questa guida non è consulenza fiscale: per IVA e regime fiscale rivolgiti a un professionista.</p>
+      </article>
+
+      <article id="commesse">
+        <h2>2. Seguire ore e margine di una commessa</h2>
+        <p>Il preventivo dice quanto speri di guadagnare; il consuntivo dice quanto hai guadagnato davvero.</p>
+        <ul>
+          <li>Registra le ore ogni giorno, per commessa e per voce, anche quelle non fatturate.</li>
+          <li>Confronta ore previste e ore effettive almeno una volta a settimana.</li>
+          <li>Calcola la tariffa oraria effettiva: <em>importo concordato / ore effettive</em>.</li>
+          <li>Se la tariffa effettiva scende sotto la tua tariffa minima, individua la voce che ha sforato e usala per correggere i preventivi futuri.</li>
+        </ul>
+        <div class="formula">scostamento ore (%) = (ore effettive − ore previste) / ore previste × 100</div>
+        <p>Esempio fittizio: 26 ore previste, 33 effettive → scostamento +26,9%. Su 1.144 € la tariffa effettiva è 34,67 €/h invece di 40 €/h.</p>
+        <a class="cta" href="./#dp-003">Vedi DP-003 — Preventivatore &amp; Tracker Commesse (14,90 USDC)</a>
+      </article>
+
+      <article id="cashflow">
+        <h2>3. Previsione di cassa a 12 mesi</h2>
+        <p>Un'attività può essere in utile e comunque restare senza liquidità. La previsione di cassa guarda quando i soldi entrano ed escono davvero.</p>
+        <ol>
+          <li>Parti dal saldo attuale del conto.</li>
+          <li>Per ogni mese inserisci le entrate previste nella data in cui pensi di incassarle, non in quella della fattura.</li>
+          <li>Inserisci le uscite per categoria: affitto, software, collaboratori, imposte, contributi, prelievi personali.</li>
+          <li>Calcola il saldo di fine mese: <em>saldo iniziale + entrate − uscite</em>, e riportalo come saldo iniziale del mese dopo.</li>
+          <li>Segna i mesi con saldo previsto sotto una soglia di sicurezza (per esempio 2 mesi di costi fissi) e agisci prima: solleciti, acconti, rinvio di spese.</li>
+          <li>Ogni mese sostituisci le previsioni con i valori effettivi.</li>
+        </ol>
+        <a class="cta" href="./#svc-com-01">Vedi SVC-COM-01 — Dashboard Cashflow su misura (149 USDC)</a>
+      </article>
+    </div>
+
+    <div data-lang="en">
+      <h1>Free guides for freelancers and small studios</h1>
+      <p class="lead">Three practical guides on quotes, job tracking and cash forecasting. You can apply them with any spreadsheet, including one built from scratch. No affiliate links.</p>
+
+      <article>
+        <h2>1. How to price a quote</h2>
+        <p>A sustainable quote starts from the real cost of your time, not from the price you think the client will accept.</p>
+        <h3>Step 1 — Minimum hourly rate</h3>
+        <div class="formula">minimum rate = (annual fixed costs + desired net income + estimated taxes and contributions) / annual billable hours</div>
+        <p>Billable hours are only those worked for clients: exclude holidays, admin, sales and training. They are often 50–65% of hours worked.</p>
+        <h3>Step 2 — Estimate hours per item</h3>
+        <p>Split the work into items (analysis, production, revisions, delivery) and estimate hours for each. Add a contingency, usually 10–20%.</p>
+        <h3>Step 3 — Price</h3>
+        <div class="formula">price = Σ (estimated hours per item × hourly rate) + external costs + contingency</div>
+        <h3>Example with fictitious data</h3>
+        <table>
+          <tr><th>Item</th><th>Hours</th><th>Rate</th><th>Amount</th></tr>
+          <tr><td>Analysis and brief</td><td>4</td><td>€40</td><td>€160</td></tr>
+          <tr><td>Production</td><td>18</td><td>€40</td><td>€720</td></tr>
+          <tr><td>Revisions (2 rounds)</td><td>4</td><td>€40</td><td>€160</td></tr>
+          <tr><td>Contingency 10%</td><td></td><td></td><td>€104</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td></td><td><strong>€1,144</strong></td></tr>
+        </table>
+        <p>Always state what is included, how many revisions, timeline, payment terms and how long the offer is valid.</p>
+        <p class="note">This guide is not tax advice: consult a professional for VAT and tax matters.</p>
+      </article>
+
+      <article>
+        <h2>2. Tracking hours and margin on a job</h2>
+        <p>The quote says what you hope to earn; the actuals say what you really earned.</p>
+        <ul>
+          <li>Log hours daily, per job and per item, including non-billable ones.</li>
+          <li>Compare planned and actual hours at least weekly.</li>
+          <li>Compute the effective hourly rate: <em>agreed amount / actual hours</em>.</li>
+          <li>If the effective rate falls below your minimum rate, find the item that overran and use it to fix future quotes.</li>
+        </ul>
+        <div class="formula">hours variance (%) = (actual hours − planned hours) / planned hours × 100</div>
+        <p>Fictitious example: 26 planned hours, 33 actual → variance +26.9%. On €1,144 the effective rate is €34.67/h instead of €40/h.</p>
+        <a class="cta" href="./#dp-003">See DP-003 — Quote &amp; Job Tracker (14.90 USDC)</a>
+      </article>
+
+      <article>
+        <h2>3. 12-month cash forecast</h2>
+        <p>A business can be profitable and still run out of cash. A cash forecast looks at when money actually comes in and goes out.</p>
+        <ol>
+          <li>Start from the current account balance.</li>
+          <li>For each month, enter expected income on the date you expect to receive it, not the invoice date.</li>
+          <li>Enter expenses by category: rent, software, contractors, taxes, contributions, personal withdrawals.</li>
+          <li>Compute the month-end balance: <em>opening balance + income − expenses</em>, and carry it over as the next month's opening balance.</li>
+          <li>Flag months where the forecast balance falls below a safety threshold (for example 2 months of fixed costs) and act early: reminders, deposits, postponed expenses.</li>
+          <li>Each month, replace forecasts with actual figures.</li>
+        </ol>
+        <a class="cta" href="./#svc-com-01">See SVC-COM-01 — Custom Cashflow Dashboard (149 USDC)</a>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="container">© 2026 SAVAELYON · <a href="./"><span data-lang="it">Torna alla vetrina</span><span data-lang="en">Back to the storefront</span></a> · <a href="mailto:savaeyon@gmail.com">savaeyon@gmail.com</a></div>
+  </footer>
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
