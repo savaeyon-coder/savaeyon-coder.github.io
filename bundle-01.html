@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUNDLE-01 — Bundle 5 Template Excel | SAVAELYON</title>
+  <link rel="canonical" href="https://savaeyon-coder.github.io/bundle-01.html" />
+  <meta name="description" content="Bundle dei 5 nuovi template Excel SAVAELYON a 24,90 USDC invece di 39,50 USDC. Bundle of 5 Excel templates." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #121722;
+      --card: #161c29;
+      --card-border: #252f45;
+      --text: #e8edf5;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --radius: 14px;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.12), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #7db4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 47, 69, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #08101c;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid rgba(37, 47, 69, 0.55);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+    .btn-secondary:hover { border-color: #3d4d70; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .pillar strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .pillar span {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Product cards */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .product-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 24px;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .tag-ready {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .tag-service {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+    .product-title h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .product-title p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .price-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 210px;
+      text-align: right;
+    }
+    .price-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+    .price-box .btn { width: 100%; padding: 10px 14px; font-size: 0.9rem; }
+
+    /* Gallery */
+    .gallery-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .thumb {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+    .thumb:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .thumb-img-wrap {
+      aspect-ratio: 16 / 10;
+      background: #0d111a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .thumb-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .thumb-cap strong { color: var(--text); font-weight: 600; }
+
+    /* Grid details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .detail-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .detail-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .detail-box ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .detail-box li {
+      font-size: 0.89rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .detail-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .detail-box.limits {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--bg-soft));
+    }
+    .detail-box.limits li::before { color: var(--amber); }
+
+    .sheets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sheet-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #0d121d;
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+    }
+
+    /* Checkout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .wallet-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .wallet-head h3 { font-size: 1.05rem; }
+    .net-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      background: #0b0f18;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      color: #e2e8f0;
+      margin: 12px 0;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn.copied { background: var(--emerald); color: #052016; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .step h4 { font-size: 0.96rem; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted); }
+
+    .notice {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(37, 47, 69, 0.6);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1100px;
+      max-height: 92vh;
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lightbox-body {
+      overflow: auto;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      background: #0a0d14;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Bilingual toggle */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="it"] { display: none; }
+    body.lang-en [data-lang="en"] { display: revert; }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .price-box { width: 100%; text-align: left; }
+      .product-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-mark">S</span><span>SAVAELYON</span></div>
+      <nav class="nav-links">
+        <a href="index.html"><span data-lang="it">Vetrina</span><span data-lang="en">Store</span></a>
+        <a href="index.html#nuovi-template"><span data-lang="it">Nuovi template</span><span data-lang="en">New templates</span></a>
+        <a href="guide.html"><span data-lang="it">Guide gratuite</span><span data-lang="en">Free guides</span></a>
+        <a href="blog/">Blog</a>
+        <a href="#acquista"><span data-lang="it">Acquista in USDC</span><span data-lang="en">Buy with USDC</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-it" type="button" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section style="padding-top:40px;">
+      <div class="container">
+        <p style="margin-bottom:18px;"><a href="index.html#nuovi-template"><span data-lang="it">← Tutti i template</span><span data-lang="en">← All templates</span></a></p>
+        <article class="product-card" id="bundle-01">
+          <div class="product-top">
+            <div class="product-title">
+              <div class="product-tags">
+                <span class="tag tag-ready"><span data-lang="it">Bundle · Consegna via email dopo verifica TX</span><span data-lang="en">Bundle · Emailed after TX verification</span></span>
+                <span class="tag">BUNDLE-01</span>
+                <span class="tag">5 <span data-lang="it">template</span><span data-lang="en">templates</span> · .xlsx · IT/EN</span>
+              </div>
+              <h3><span data-lang="it">BUNDLE-01 — Bundle 5 Template Excel</span><span data-lang="en">BUNDLE-01 — 5 Excel Templates Bundle</span></h3>
+              <p><span data-lang="it">Tutti e 5 i nuovi template SAVAELYON in un unico pacchetto: budget personale, portafoglio crypto, registro fatture, planner contenuti social e tracker abitudini 2027. Prezzo bundle 24,90 USDC invece di 39,50 USDC acquistandoli singolarmente.</span><span data-lang="en">All 5 new SAVAELYON templates in one package: personal budget, crypto portfolio, invoice register, social content planner and 2027 habit tracker. Bundle price 24.90 USDC instead of 39.50 USDC bought separately.</span></p>
+            </div>
+            <div class="price-box">
+              <div class="price-value">24,90 USDC</div>
+              <div class="price-note"><span data-lang="it">Invece di 39,50 USDC · Codice: BUNDLE-01</span><span data-lang="en">Instead of 39.50 USDC · Code: BUNDLE-01</span></div>
+              <a class="btn btn-primary" href="#acquista"><span data-lang="it">Acquista BUNDLE-01</span><span data-lang="en">Buy BUNDLE-01</span></a>
+            </div>
+          </div>
+          <div class="gallery-title"><span data-lang="it">Anteprime dei 5 template inclusi (file ESEMPIO con dati fittizi)</span><span data-lang="en">Previews of the 5 included templates (EXAMPLE files with fictitious data)</span></div>
+          <div class="gallery">
+            <button type="button" class="thumb" onclick="openLightbox('assets/dp-004-preview-riepilogo.png', 'DP-004 — Riepilogo annuale con grafici')">
+              <div class="thumb-img-wrap"><img src="assets/dp-004-preview-riepilogo.png" alt="Riepilogo annuale con grafici — DP-004" loading="lazy" /></div>
+              <div class="thumb-cap"><strong><span data-lang="it">Budget Personale & Obiettivi di Risparmio</span><span data-lang="en">Personal Budget & Savings Goals</span></strong><span>7,90 USDC</span></div>
+            </button>
+            <button type="button" class="thumb" onclick="openLightbox('assets/dp-005-preview-portafoglio.png', 'DP-005 — Portafoglio con valore e risultati')">
+              <div class="thumb-img-wrap"><img src="assets/dp-005-preview-portafoglio.png" alt="Portafoglio con valore e risultati — DP-005" loading="lazy" /></div>
+              <div class="thumb-cap"><strong><span data-lang="it">Tracker Portafoglio Crypto & Plusvalenze</span><span data-lang="en">Crypto Portfolio & Gains Tracker</span></strong><span>9,90 USDC</span></div>
+            </button>
+            <button type="button" class="thumb" onclick="openLightbox('assets/dp-006-preview-riepilogo.png', 'DP-006 — Riepilogo mensile e stima indicativa')">
+              <div class="thumb-img-wrap"><img src="assets/dp-006-preview-riepilogo.png" alt="Riepilogo mensile e stima indicativa — DP-006" loading="lazy" /></div>
+              <div class="thumb-cap"><strong><span data-lang="it">Registro Fatture per Freelancer (Regime Forfettario)</span><span data-lang="en">Invoice Register for Freelancers (Italian Flat-tax Regime)</span></strong><span>8,90 USDC</span></div>
+            </button>
+            <button type="button" class="thumb" onclick="openLightbox('assets/dp-007-preview-dashboard.png', 'DP-007 — Dashboard contenuti con grafici')">
+              <div class="thumb-img-wrap"><img src="assets/dp-007-preview-dashboard.png" alt="Dashboard contenuti con grafici — DP-007" loading="lazy" /></div>
+              <div class="thumb-cap"><strong><span data-lang="it">Planner Contenuti Social</span><span data-lang="en">Social Media Content Planner</span></strong><span>6,90 USDC</span></div>
+            </button>
+            <button type="button" class="thumb" onclick="openLightbox('assets/dp-008-preview-dashboard.png', 'DP-008 — Dashboard 2027 con completamento mensile')">
+              <div class="thumb-img-wrap"><img src="assets/dp-008-preview-dashboard.png" alt="Dashboard 2027 con completamento mensile — DP-008" loading="lazy" /></div>
+              <div class="thumb-cap"><strong><span data-lang="it">Tracker Abitudini & Obiettivi 2027</span><span data-lang="en">2027 Habit & Goal Tracker</span></strong><span>5,90 USDC</span></div>
+            </button>
+          </div>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4><span data-lang="it">Cosa include il bundle</span><span data-lang="en">What the bundle includes</span></h4>
+              <ul>
+                <li><span data-lang="it"><a href="dp-004.html">DP-004 — Budget Personale & Obiettivi di Risparmio</a> (7,90 USDC singolarmente)</span><span data-lang="en"><a href="dp-004.html">DP-004 — Personal Budget & Savings Goals</a> (7.90 USDC separately)</span></li><li><span data-lang="it"><a href="dp-005.html">DP-005 — Tracker Portafoglio Crypto & Plusvalenze</a> (9,90 USDC singolarmente)</span><span data-lang="en"><a href="dp-005.html">DP-005 — Crypto Portfolio & Gains Tracker</a> (9.90 USDC separately)</span></li><li><span data-lang="it"><a href="dp-006.html">DP-006 — Registro Fatture per Freelancer (Regime Forfettario)</a> (8,90 USDC singolarmente)</span><span data-lang="en"><a href="dp-006.html">DP-006 — Invoice Register for Freelancers (Italian Flat-tax Regime)</a> (8.90 USDC separately)</span></li><li><span data-lang="it"><a href="dp-007.html">DP-007 — Planner Contenuti Social</a> (6,90 USDC singolarmente)</span><span data-lang="en"><a href="dp-007.html">DP-007 — Social Media Content Planner</a> (6.90 USDC separately)</span></li><li><span data-lang="it"><a href="dp-008.html">DP-008 — Tracker Abitudini & Obiettivi 2027</a> (5,90 USDC singolarmente)</span><span data-lang="en"><a href="dp-008.html">DP-008 — 2027 Habit & Goal Tracker</a> (5.90 USDC separately)</span></li>
+                <li><span data-lang="it">Per ogni template: file pulito pronto all'uso, file ESEMPIO con dati fittizi e LEGGIMI.</span><span data-lang="en">For each template: clean ready-to-use file, EXAMPLE file with fictitious data and README.</span></li>
+              </ul>
+            </div>
+            <div class="detail-box limits">
+              <h4><span data-lang="it">Limiti noti</span><span data-lang="en">Known limitations</span></h4>
+              <ul>
+                <li><span data-lang="it">Valgono i limiti dichiarati nella scheda di ciascun template.</span><span data-lang="en">The limitations stated on each template's page apply.</span></li>
+                <li><span data-lang="it">Nessuno dei file è consulenza fiscale, finanziaria o di investimento.</span><span data-lang="en">None of the files is tax, financial or investment advice.</span></li>
+                <li><span data-lang="it">Testati con LibreOffice; verifica dal vivo su Excel e Google Fogli non ancora registrata.</span><span data-lang="en">Tested with LibreOffice; live check on Excel and Google Sheets not yet recorded.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="acquista">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow"><span data-lang="it">Checkout diretto · Zero intermediari</span><span data-lang="en">Direct Checkout · Zero Middlemen</span></div>
+          <h2><span data-lang="it">Acquista in USDC (Base / Polygon / Solana)</span><span data-lang="en">Buy with USDC (Base / Polygon / Solana)</span></h2>
+          <p><span data-lang="it">Invia l'importo esatto in USDC sull'indirizzo della rete che preferisci, poi invia l'hash della transazione a <strong>savaeyon@gmail.com</strong> per la verifica on-chain e la consegna del pacchetto.</span><span data-lang="en">Send the exact USDC amount to your preferred network address below, then email your transaction hash to <strong>savaeyon@gmail.com</strong> for on-chain verification and delivery.</span></p>
+        </div>
+        <div class="checkout-grid">
+          <div class="wallet-card">
+            <div class="wallet-head"><h3>USDC — Base / Polygon (EVM)</h3><span class="net-pill">Base · Polygon</span></div>
+            <p style="font-size:0.86rem;color:var(--muted);"><span data-lang="it">Indirizzo EVM compatibile con <strong>USDC su Base</strong> e <strong>USDC su Polygon</strong>.</span><span data-lang="en">EVM address compatible with <strong>USDC on Base</strong> and <strong>USDC on Polygon</strong>.</span></p>
+            <div class="wallet-addr" id="addr-evm">0xd503F3057419eF3117bfE0C1C1c4182d04484857</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-evm', this)"><span data-lang="it">Copia indirizzo EVM</span><span data-lang="en">Copy EVM address</span></button>
+              <span style="font-size:0.8rem;color:var(--muted);">BUNDLE-01: 24.90</span>
+            </div>
+          </div>
+          <div class="wallet-card">
+            <div class="wallet-head"><h3>USDC — Solana</h3><span class="net-pill">Solana SPL</span></div>
+            <p style="font-size:0.86rem;color:var(--muted);"><span data-lang="it">Indirizzo nativo Solana per <strong>USDC (SPL)</strong>.</span><span data-lang="en">Native Solana address for <strong>USDC (SPL)</strong>.</span></p>
+            <div class="wallet-addr" id="addr-sol">3gpNRr4pZqwpsXW6Ta1sFhJxSfdC824foT99fKM6ZEGp</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-sol', this)"><span data-lang="it">Copia indirizzo Solana</span><span data-lang="en">Copy Solana address</span></button>
+              <span style="font-size:0.8rem;color:var(--muted);">BUNDLE-01: 24.90</span>
+            </div>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h4><span data-lang="it">Invia l'importo esatto in USDC</span><span data-lang="en">Send the exact USDC amount</span></h4>
+            <p><span data-lang="it">Trasferisci <strong>24,90 USDC</strong> per <code>BUNDLE-01</code> su Base, Polygon o Solana.</span><span data-lang="en">Transfer <strong>24.90 USDC</strong> for <code>BUNDLE-01</code> on Base, Polygon, or Solana.</span></p></div>
+          <div class="step"><div class="step-num">2</div><h4><span data-lang="it">Invia TX hash via email</span><span data-lang="en">Email your TX hash</span></h4>
+            <p><span data-lang="it">Scrivi a <a href="mailto:savaeyon@gmail.com?subject=Ordine%20SAVAELYON%20-%20BUNDLE-01">savaeyon@gmail.com</a> indicando codice prodotto (<code>BUNDLE-01</code>), rete e TX hash della transazione.</span><span data-lang="en">Email <a href="mailto:savaeyon@gmail.com?subject=SAVAELYON%20Order%20-%20BUNDLE-01">savaeyon@gmail.com</a> with your product code (<code>BUNDLE-01</code>), network, and transaction hash.</span></p></div>
+          <div class="step"><div class="step-num">3</div><h4><span data-lang="it">Verifica on-chain e consegna</span><span data-lang="en">On-chain verification &amp; delivery</span></h4>
+            <p><span data-lang="it">Verifichiamo la transazione su blockchain e ti inviamo via email il pacchetto completo (file pulito, file esempio e LEGGIMI). La consegna è manuale dopo la verifica.</span><span data-lang="en">We verify the transaction on-chain and email you the complete package (clean file, example file and README). Delivery is manual after verification.</span></p></div>
+        </div>
+        <div class="notice"><span data-lang="it"><strong>Avviso importante:</strong> invia esclusivamente <strong>USDC</strong> sulle reti supportate (Base, Polygon o Solana). I file consegnati sono strumenti operativi di organizzazione e controllo: non costituiscono consulenza fiscale, legale o finanziaria. Per domande prima dell'acquisto scrivi a <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span><span data-lang="en"><strong>Important notice:</strong> send only <strong>USDC</strong> on supported networks (Base, Polygon, or Solana). Delivered spreadsheets are operational organization tools and do not constitute tax, legal, or financial advice. For pre-purchase questions, contact <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 SAVAELYON · <a href="index.html"><span data-lang="it">Vetrina</span><span data-lang="en">Store</span></a> · <a href="guide.html"><span data-lang="it">Guide gratuite</span><span data-lang="en">Free guides</span></a> · <a href="blog/">Blog</a></div>
+      <div><span data-lang="it">Contatto consegne e supporto:</span><span data-lang="en">Delivery &amp; support contact:</span> <a href="mailto:savaeyon@gmail.com">savaeyon@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar"><strong id="lightbox-title">Anteprima</strong><button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button></div>
+      <div class="lightbox-body"><img id="lightbox-img" src="" alt="Anteprima prodotto" /></div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    function copyAddr(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const origHtml = btn.innerHTML;
+      const done = () => {
+        btn.classList.add('copied');
+        const isEn = document.body.classList.contains('lang-en');
+        btn.textContent = isEn ? 'Copied!' : 'Copiato!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = origHtml;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
