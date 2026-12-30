@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolatore preventivo gratuito (margine, imprevisti, IVA) — SAVAELYON</title>
+<meta name="description" content="Calcolatore gratuito e open-source per il prezzo di un preventivo: ore, costo orario, materiali, imprevisti, margine sul prezzo e IVA. Free quote price calculator.">
+<link rel="canonical" href="https://savaeyon-coder.github.io/calcolatore.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1b1b1b;line-height:1.5}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+table{width:100%;border-collapse:collapse;margin-top:1.2rem}td{padding:.45rem;border-bottom:1px solid #ddd}td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tot td{font-weight:700;font-size:1.1rem}.note{font-size:.9rem;color:#555}a{color:#0b5cad}</style></head>
+<body>
+<p><a href="https://savaeyon-coder.github.io/">← SAVAELYON</a> · <a href="https://savaeyon-coder.github.io/guide.html">Guide gratuite</a></p>
+<h1>Calcolatore preventivo / Quote price calculator</h1>
+<p>Gratuito, senza registrazione, tutto calcolato nel tuo browser (nessun dato inviato). Il margine è calcolato <b>sul prezzo</b>, non ricaricato sul costo.<br>
+<span class="note">Free, no sign-up, runs entirely in your browser. Margin is computed on price (not markup on cost).</span></p>
+<label for="h">Ore stimate / Estimated hours</label><input id="h" type="number" min="0" step="0.5" value="20">
+<label for="r">Costo orario interno (€) / Internal hourly cost</label><input id="r" type="number" min="0" step="1" value="30">
+<label for="m">Materiali e spese (€) / Materials & expenses</label><input id="m" type="number" min="0" step="1" value="150">
+<label for="c">Imprevisti (% sul costo) / Contingency (% of cost)</label><input id="c" type="number" min="0" max="100" step="1" value="10">
+<label for="g">Margine desiderato (% sul prezzo) / Target margin (% of price)</label><input id="g" type="number" min="0" max="95" step="1" value="25">
+<label for="v">IVA (%) / VAT (%)</label><input id="v" type="number" min="0" max="50" step="1" value="22">
+<table>
+<tr><td>Costo lavoro / Labour cost</td><td class="v" id="o1"></td></tr>
+<tr><td>Costo totale con imprevisti / Total cost incl. contingency</td><td class="v" id="o2"></td></tr>
+<tr><td>Prezzo netto / Net price</td><td class="v" id="o3"></td></tr>
+<tr><td>Margine (€) / Margin</td><td class="v" id="o4"></td></tr>
+<tr><td>Ricarico equivalente sul costo / Equivalent markup</td><td class="v" id="o5"></td></tr>
+<tr><td>IVA / VAT</td><td class="v" id="o6"></td></tr>
+<tr class="tot"><td>Totale preventivo / Quote total</td><td class="v" id="o7"></td></tr>
+<tr><td>Prezzo orario implicito (netto) / Implied hourly rate</td><td class="v" id="o8"></td></tr>
+</table>
+<p class="note">Formula: costo = (ore × costo orario + materiali) × (1 + imprevisti); prezzo netto = costo ÷ (1 − margine); totale = prezzo netto × (1 + IVA). Strumento indicativo: verifica sempre aliquote e regime fiscale con il tuo commercialista.</p>
+<h2>Vuoi tracciare anche ore, commesse e cassa?</h2>
+<p>Il modello Excel <b>DP-003 Preventivatore + Tracker Commesse</b> fa questo calcolo per ogni preventivo e confronta ore stimate e reali. Dettagli e prezzo sulla <a href="https://savaeyon-coder.github.io/">vetrina SAVAELYON</a>.</p>
+<p class="note">Codice open-source (MIT): <a href="https://github.com/savaeyon-coder/calcolatore-preventivo">github.com/savaeyon-coder/calcolatore-preventivo</a></p>
+<script>
+const f=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});const $=i=>Math.max(0,parseFloat(document.getElementById(i).value)||0);
+function calc(){const lab=$('h')*$('r'),cost=(lab+$('m'))*(1+$('c')/100),g=Math.min($('g'),95)/100,net=cost/(1-g),vat=net*$('v')/100,h=$('h');
+const s=(i,t)=>document.getElementById(i).textContent=t;s('o1',f(lab));s('o2',f(cost));s('o3',f(net));s('o4',f(net-cost));
+s('o5',cost>0?((net/cost-1)*100).toFixed(1)+' %':'—');s('o6',f(vat));s('o7',f(net+vat));s('o8',h>0?f(net/h):'—');}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
