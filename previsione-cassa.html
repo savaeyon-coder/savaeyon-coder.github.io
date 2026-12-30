@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Previsione di cassa a 13 settimane gratuita (online) — SAVAELYON</title>
+<meta name="description" content="Strumento gratuito per la previsione di cassa a 13 settimane per freelance e piccole imprese: saldo iniziale, incassi e pagamenti settimanali, soglia minima e settimana critica. Free 13-week cash flow forecast.">
+<link rel="canonical" href="https://savaeyon-coder.github.io/previsione-cassa.html">
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1b1b1b;line-height:1.5}
+label{font-weight:600}input{padding:.4rem;font-size:.95rem;box-sizing:border-box;width:100%}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}th,td{padding:.3rem;border-bottom:1px solid #ddd;text-align:right}th:first-child,td:first-child{text-align:left}
+td input{width:7.5rem;text-align:right}tr.low td{background:#fdecea}.ok{color:#11702f;font-weight:700}.ko{color:#b3261e;font-weight:700}.note{font-size:.9rem;color:#555}a{color:#0b5cad}
+#sum{font-size:1.05rem;margin-top:1rem}</style></head>
+<body>
+<p><a href="https://savaeyon-coder.github.io/">← SAVAELYON</a> · <a href="https://savaeyon-coder.github.io/calcolatore.html">Calcolatore preventivo</a> · <a href="https://savaeyon-coder.github.io/blog/previsione-di-cassa-piccole-imprese.html">Guida: previsione di cassa</a></p>
+<h1>Previsione di cassa a 13 settimane / 13-week cash flow forecast</h1>
+<p>Gratuito, senza registrazione: tutto è calcolato nel tuo browser e i dati restano sul tuo dispositivo (salvataggio locale facoltativo).<br>
+<span class="note">Free, no sign-up, runs entirely in your browser; data stays on your device.</span></p>
+<div class="top">
+<div><label for="s0">Saldo iniziale (€) / Opening balance</label><input id="s0" type="number" step="100" value="5000"></div>
+<div><label for="min">Soglia minima (€) / Minimum buffer</label><input id="min" type="number" step="100" value="2000"></div>
+<div><label for="fi">Incasso fisso settimanale (€) / Recurring weekly inflow</label><input id="fi" type="number" step="50" value="1200"></div>
+<div><label for="fo">Uscita fissa settimanale (€) / Recurring weekly outflow</label><input id="fo" type="number" step="50" value="1000"></div>
+</div>
+<p class="note">Aggiungi per ogni settimana gli incassi e i pagamenti straordinari (fatture attese, F24, IVA, fornitori). / Add one-off inflows and payments per week.</p>
+<table><thead><tr><th>Settimana / Week</th><th>Incassi extra / Extra in</th><th>Pagamenti extra / Extra out</th><th>Flusso netto / Net</th><th>Saldo finale / Closing</th></tr></thead><tbody id="tb"></tbody></table>
+<div id="sum"></div>
+<p><button id="sv" type="button">Salva nel browser / Save locally</button> <button id="rs" type="button">Azzera / Reset</button> <button id="csv" type="button">Esporta CSV / Export CSV</button></p>
+<p class="note">Formula: saldo finale = saldo precedente + incasso fisso + incassi extra − uscita fissa − pagamenti extra. Le settimane sotto la soglia minima sono evidenziate in rosso. Strumento indicativo: non sostituisce la consulenza del tuo commercialista.</p>
+<h2>Vuoi anche preventivi, commesse e cassa in un unico file?</h2>
+<p>Il modello Excel <b>DP-003 Preventivatore + Tracker Commesse</b> e il servizio <b>SVC-COM-01 Cashflow</b> sono sulla <a href="https://savaeyon-coder.github.io/">vetrina SAVAELYON</a> (pagamento in USDC).</p>
+<script>
+const W=13,K='savaelyon-cassa-v1',$=i=>document.getElementById(i),n=v=>parseFloat(v)||0,f=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const tb=$('tb');for(let w=1;w<=W;w++){tb.insertAdjacentHTML('beforeend','<tr id="r'+w+'"><td>S'+w+'</td><td><input id="i'+w+'" type="number" step="50" value="0"></td><td><input id="o'+w+'" type="number" step="50" value="0"></td><td id="n'+w+'"></td><td id="b'+w+'"></td></tr>');}
+const ids=['s0','min','fi','fo'];for(let w=1;w<=W;w++)ids.push('i'+w,'o'+w);
+try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)ids.forEach(i=>{if(i in d)$(i).value=d[i]});}catch(e){}
+let rows=[];function calc(){let b=n($('s0').value);const m=n($('min').value),fi=n($('fi').value),fo=n($('fo').value);let low=null,minb=b,minw=0;rows=[];
+for(let w=1;w<=W;w++){const net=fi+n($('i'+w).value)-fo-n($('o'+w).value);b+=net;$('n'+w).textContent=f(net);$('b'+w).textContent=f(b);
+$('r'+w).className=b<m?'low':'';if(b<m&&low===null)low=w;if(b<minb){minb=b;minw=w;}rows.push([w,n($('i'+w).value),n($('o'+w).value),net,b]);}
+$('sum').innerHTML='Saldo dopo 13 settimane / After 13 weeks: <b>'+f(b)+'</b><br>Saldo minimo / Lowest balance: <b>'+f(minb)+'</b>'+(minw?' (S'+minw+')':'')+'<br>'+(low===null?'<span class="ok">Mai sotto la soglia minima / Never below the buffer</span>':'<span class="ko">Prima settimana sotto soglia / First week below buffer: S'+low+'</span>');}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+$('sv').onclick=()=>{const d={};ids.forEach(i=>d[i]=$(i).value);localStorage.setItem(K,JSON.stringify(d));};
+$('rs').onclick=()=>{localStorage.removeItem(K);location.reload();};
+$('csv').onclick=()=>{const c='week;extra_in;extra_out;net;closing\n'+rows.map(r=>r.map(x=>typeof x==='number'?x.toFixed(2):x).join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='previsione-cassa-13-settimane.csv';a.click();};
+calc();
+</script>
+</body></html>
