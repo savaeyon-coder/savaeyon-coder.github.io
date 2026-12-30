@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP-012 — Aetherium UI Kit — Interfaccia fantasy–sci-fi per giochi e app | SAVAELYON</title>
+  <link rel="canonical" href="https://savaeyon-coder.github.io/dp-012.html" />
+  <meta name="description" content="Un kit di 163 elementi grafici coerenti, dai toni blu notte e oro con accenti ciano, per giochi fantasy, RPG, idle o app a tema. Le sorgenti sono vettoriali e sono inclusi i PNG in tre risoluzioni." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #121722;
+      --card: #161c29;
+      --card-border: #252f45;
+      --text: #e8edf5;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --radius: 14px;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.12), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #7db4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 47, 69, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #08101c;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid rgba(37, 47, 69, 0.55);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+    .btn-secondary:hover { border-color: #3d4d70; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .pillar strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .pillar span {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Product cards */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .product-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 24px;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .tag-ready {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .tag-service {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+    .product-title h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .product-title p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .price-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 210px;
+      text-align: right;
+    }
+    .price-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+    .price-box .btn { width: 100%; padding: 10px 14px; font-size: 0.9rem; }
+
+    /* Gallery */
+    .gallery-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .thumb {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+    .thumb:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .thumb-img-wrap {
+      aspect-ratio: 16 / 10;
+      background: #0d111a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .thumb-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .thumb-cap strong { color: var(--text); font-weight: 600; }
+
+    /* Grid details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .detail-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .detail-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .detail-box ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .detail-box li {
+      font-size: 0.89rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .detail-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .detail-box.limits {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--bg-soft));
+    }
+    .detail-box.limits li::before { color: var(--amber); }
+
+    .sheets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sheet-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #0d121d;
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+    }
+
+    /* Checkout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .wallet-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .wallet-head h3 { font-size: 1.05rem; }
+    .net-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      background: #0b0f18;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      color: #e2e8f0;
+      margin: 12px 0;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn.copied { background: var(--emerald); color: #052016; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .step h4 { font-size: 0.96rem; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted); }
+
+    .notice {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(37, 47, 69, 0.6);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1100px;
+      max-height: 92vh;
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lightbox-body {
+      overflow: auto;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      background: #0a0d14;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Bilingual toggle */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="it"] { display: none; }
+    body.lang-en [data-lang="en"] { display: revert; }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .price-box { width: 100%; text-align: left; }
+      .product-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-mark">S</span><span>SAVAELYON</span></div>
+      <nav class="nav-links">
+        <a href="index.html"><span data-lang="it">Vetrina</span><span data-lang="en">Store</span></a>
+        <a href="index.html#nuovi-template"><span data-lang="it">Nuovi template</span><span data-lang="en">New templates</span></a>
+        <a href="guide.html"><span data-lang="it">Guide gratuite</span><span data-lang="en">Free guides</span></a>
+        <a href="blog/">Blog</a>
+        <a href="#acquista"><span data-lang="it">Acquista in USDC</span><span data-lang="en">Buy with USDC</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-it" type="button" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section style="padding-top:40px;">
+      <div class="container">
+        <p style="margin-bottom:18px;"><a href="index.html#nuovi-template"><span data-lang="it">← Tutti i template</span><span data-lang="en">← All templates</span></a></p>
+        <article class="product-card" id="dp-012">
+<div class="product-top">
+<div class="product-title" style="flex:1 1 420px;min-width:0;">
+<div class="product-tags">
+<span class="tag tag-ready"><span data-lang="it">Prodotto digitale · Consegna via email dopo verifica TX</span><span data-lang="en">Digital Product · Emailed after TX verification</span></span>
+<span class="tag">DP-012 v1.0</span><span class="tag">SVG + PNG</span>
+</div>
+<h3><span data-lang="it">DP-012 — Aetherium UI Kit — Interfaccia fantasy–sci-fi per giochi e app</span><span data-lang="en">DP-012 — Aetherium UI Kit — Fantasy–sci-fi interface kit for games and apps</span></h3>
+<p><span data-lang="it">Un kit di 163 elementi grafici coerenti, dai toni blu notte e oro con accenti ciano, per giochi fantasy, RPG, idle o app a tema. Le sorgenti sono vettoriali e sono inclusi i PNG in tre risoluzioni.</span><span data-lang="en">A coherent kit of 163 graphic elements in deep navy and gold with cyan accents, for fantasy, RPG or idle games and themed apps. Vector sources are included, along with PNGs in three resolutions.</span></p>
+<p style="margin-top:16px;"><a class="btn btn-secondary" href="https://savaeyon-coder.github.io/aetherium-ui-kit-demo/" target="_blank" rel="noopener"><span data-lang="it">Apri la demo gratuita</span><span data-lang="en">Open the free demo</span></a></p>
+</div>
+<div class="price-box">
+<div class="price-value">6 USDC</div>
+<div class="price-note"><span data-lang="it">Acquisto una tantum · Codice: DP-012</span><span data-lang="en">One-time purchase · Code: DP-012</span></div>
+<a class="btn btn-primary" href="#acquista"><span data-lang="it">Acquista DP-012</span><span data-lang="en">Buy DP-012</span></a>
+
+</div>
+</div>
+<div class="gallery-title"><span data-lang="it">Anteprime del prodotto (clicca per ingrandire)</span><span data-lang="en">Product previews (click to enlarge)</span></div>
+<div class="gallery">
+<button type="button" class="thumb" onclick="openLightbox('assets/dp-012-preview-cover.png', 'DP-012 — Panoramica del kit')">
+<div class="thumb-img-wrap"><img src="assets/dp-012-preview-cover.png" alt="Panoramica del kit — DP-012" loading="lazy" /></div>
+<div class="thumb-cap"><strong><span data-lang="it">Panoramica del kit</span><span data-lang="en">Kit overview</span></strong><span>Cover</span></div>
+</button><button type="button" class="thumb" onclick="openLightbox('assets/dp-012-preview-icons.png', 'DP-012 — Icone')">
+<div class="thumb-img-wrap"><img src="assets/dp-012-preview-icons.png" alt="Icone — DP-012" loading="lazy" /></div>
+<div class="thumb-cap"><strong><span data-lang="it">Icone</span><span data-lang="en">Icons</span></strong><span>Icons</span></div>
+</button><button type="button" class="thumb" onclick="openLightbox('assets/dp-012-preview-buttons.png', 'DP-012 — Stati dei bottoni')">
+<div class="thumb-img-wrap"><img src="assets/dp-012-preview-buttons.png" alt="Stati dei bottoni — DP-012" loading="lazy" /></div>
+<div class="thumb-cap"><strong><span data-lang="it">Stati dei bottoni</span><span data-lang="en">Button states</span></strong><span>Buttons</span></div>
+</button><button type="button" class="thumb" onclick="openLightbox('assets/dp-012-preview-panels.png', 'DP-012 — Pannelli e personaggi')">
+<div class="thumb-img-wrap"><img src="assets/dp-012-preview-panels.png" alt="Pannelli e personaggi — DP-012" loading="lazy" /></div>
+<div class="thumb-cap"><strong><span data-lang="it">Pannelli e personaggi</span><span data-lang="en">Panels and characters</span></strong><span>Panels</span></div>
+</button>
+</div>
+<div class="details-grid">
+<div class="detail-box"><h4><span data-lang="it">Cosa include il pacchetto</span><span data-lang="en">What is included</span></h4><ul><li><span data-lang="it">28 bottoni in 4 stati (normale, hover, premuto, disabilitato) e 11 controlli: toggle, checkbox, radio e tab.</span><span data-lang="en">28 buttons in 4 states (normal, hover, pressed, disabled) and 11 controls: toggles, checkboxes, radio buttons and tabs.</span></li><li><span data-lang="it">16 pannelli ed elementi di cornice, inclusi slot inventario, tooltip e banner; 9 elementi per barre e slider.</span><span data-lang="en">16 panels and frame elements, including inventory slots, tooltips and banners; 9 bar and slider elements.</span></li><li><span data-lang="it">83 icone 64×64 px e 16 sprite 128×128 px: 4 personaggi e 12 oggetti.</span><span data-lang="en">83 icons at 64×64 px and 16 sprites at 128×128 px: 4 characters and 12 items.</span></li><li><span data-lang="it">Sorgenti SVG e PNG trasparenti in @1x, @2x e @4x; 2 sprite sheet nelle stesse tre risoluzioni, con atlas JSON.</span><span data-lang="en">SVG sources and transparent PNGs at @1x, @2x and @4x; 2 sprite sheets in the same three resolutions, with JSON atlases.</span></li><li><span data-lang="it">README in italiano e inglese con istruzioni per web, Unity e Godot.</span><span data-lang="en">Italian and English README with instructions for web, Unity and Godot.</span></li></ul></div>
+<div class="detail-box limits"><h4><span data-lang="it">Limiti noti (dichiarati con trasparenza)</span><span data-lang="en">Known limitations (stated transparently)</span></h4><ul><li><span data-lang="it">È un pacchetto di grafiche statiche: non include codice dell’interfaccia, font, musica o effetti sonori. Le grafiche vanno integrate nel proprio progetto.</span><span data-lang="en">This is a pack of static graphics: it does not include interface code, fonts, music or sound effects. You need to integrate the graphics into your own project.</span></li><li><span data-lang="it">La demo online permette di vedere il kit; i file completi per usarlo nei propri progetti vengono consegnati dopo il pagamento.</span><span data-lang="en">The online demo lets you view the kit; the complete files for use in your own projects are delivered after payment.</span></li><li><span data-lang="it">Prodotti forniti senza garanzia.</span><span data-lang="en">Provided without warranty.</span></li></ul></div>
+</div>
+<div class="details-grid">
+<div class="detail-box"><h4><span data-lang="it">Licenza</span><span data-lang="en">License</span></h4><p><span data-lang="it">Uso in un numero illimitato di progetti personali e commerciali, inclusi giochi e app venduti; le modifiche sono consentite. Non è consentito rivendere o ridistribuire gli asset da soli o come pacchetto concorrente.</span><span data-lang="en">Use in unlimited personal and commercial projects, including games and apps you sell; modification is allowed. You may not resell or redistribute the assets standalone or as a competing asset pack.</span></p></div>
+</div>
+</article>
+      </div>
+    </section>
+    <section id="acquista">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow"><span data-lang="it">Checkout diretto · Zero intermediari</span><span data-lang="en">Direct Checkout · Zero Middlemen</span></div>
+          <h2><span data-lang="it">Acquista in USDC (Base / Polygon / Solana)</span><span data-lang="en">Buy with USDC (Base / Polygon / Solana)</span></h2>
+          <p><span data-lang="it">Invia l'importo esatto in USDC sull'indirizzo della rete che preferisci, poi invia l'hash della transazione a <strong>savaeyon@gmail.com</strong> per la verifica on-chain e la consegna del pacchetto.</span><span data-lang="en">Send the exact USDC amount to your preferred network address below, then email your transaction hash to <strong>savaeyon@gmail.com</strong> for on-chain verification and delivery.</span></p>
+        </div>
+        <div class="checkout-grid">
+          <div class="wallet-card">
+            <div class="wallet-head"><h3>USDC — Base / Polygon (EVM)</h3><span class="net-pill">Base · Polygon</span></div>
+            <p style="font-size:0.86rem;color:var(--muted);"><span data-lang="it">Indirizzo EVM compatibile con <strong>USDC su Base</strong> e <strong>USDC su Polygon</strong>.</span><span data-lang="en">EVM address compatible with <strong>USDC on Base</strong> and <strong>USDC on Polygon</strong>.</span></p>
+            <div class="wallet-addr" id="addr-evm">0xd503F3057419eF3117bfE0C1C1c4182d04484857</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-evm', this)"><span data-lang="it">Copia indirizzo EVM</span><span data-lang="en">Copy EVM address</span></button>
+              <span style="font-size:0.8rem;color:var(--muted);">DP-012: 6.00</span>
+            </div>
+          </div>
+          <div class="wallet-card">
+            <div class="wallet-head"><h3>USDC — Solana</h3><span class="net-pill">Solana SPL</span></div>
+            <p style="font-size:0.86rem;color:var(--muted);"><span data-lang="it">Indirizzo nativo Solana per <strong>USDC (SPL)</strong>.</span><span data-lang="en">Native Solana address for <strong>USDC (SPL)</strong>.</span></p>
+            <div class="wallet-addr" id="addr-sol">3gpNRr4pZqwpsXW6Ta1sFhJxSfdC824foT99fKM6ZEGp</div>
+            <div class="copy-row">
+              <button type="button" class="copy-btn" onclick="copyAddr('addr-sol', this)"><span data-lang="it">Copia indirizzo Solana</span><span data-lang="en">Copy Solana address</span></button>
+              <span style="font-size:0.8rem;color:var(--muted);">DP-012: 6.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h4><span data-lang="it">Invia l'importo esatto in USDC</span><span data-lang="en">Send the exact USDC amount</span></h4>
+            <p><span data-lang="it">Trasferisci <strong>6 USDC</strong> per <code>DP-012</code> su Base, Polygon o Solana.</span><span data-lang="en">Transfer <strong>6 USDC</strong> for <code>DP-012</code> on Base, Polygon, or Solana.</span></p></div>
+          <div class="step"><div class="step-num">2</div><h4><span data-lang="it">Invia TX hash via email</span><span data-lang="en">Email your TX hash</span></h4>
+            <p><span data-lang="it">Scrivi a <a href="mailto:savaeyon@gmail.com?subject=Ordine%20SAVAELYON%20-%20DP-012">savaeyon@gmail.com</a> indicando codice prodotto (<code>DP-012</code>), rete e TX hash della transazione.</span><span data-lang="en">Email <a href="mailto:savaeyon@gmail.com?subject=SAVAELYON%20Order%20-%20DP-012">savaeyon@gmail.com</a> with your product code (<code>DP-012</code>), network, and transaction hash.</span></p></div>
+          <div class="step"><div class="step-num">3</div><h4><span data-lang="it">Verifica on-chain e consegna</span><span data-lang="en">On-chain verification &amp; delivery</span></h4>
+            <p><span data-lang="it">Verifichiamo la transazione su blockchain e ti inviamo via email il pacchetto completo ZIP (file del prodotto, documentazione e licenza). La consegna è manuale dopo la verifica.</span><span data-lang="en">We verify the transaction on-chain and email you the complete ZIP package (product files, documentation and license). Delivery is manual after verification.</span></p></div>
+        </div>
+        <div class="notice"><span data-lang="it"><strong>Avviso importante:</strong> invia esclusivamente <strong>USDC</strong> sulle reti supportate (Base, Polygon o Solana). I file consegnati sono strumenti operativi di organizzazione e controllo: non costituiscono consulenza fiscale, legale o finanziaria. Per domande prima dell'acquisto scrivi a <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span><span data-lang="en"><strong>Important notice:</strong> send only <strong>USDC</strong> on supported networks (Base, Polygon, or Solana). Delivered spreadsheets are operational organization tools and do not constitute tax, legal, or financial advice. For pre-purchase questions, contact <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 SAVAELYON · <a href="index.html"><span data-lang="it">Vetrina</span><span data-lang="en">Store</span></a> · <a href="guide.html"><span data-lang="it">Guide gratuite</span><span data-lang="en">Free guides</span></a> · <a href="blog/">Blog</a></div>
+      <div><span data-lang="it">Contatto consegne e supporto:</span><span data-lang="en">Delivery &amp; support contact:</span> <a href="mailto:savaeyon@gmail.com">savaeyon@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar"><strong id="lightbox-title">Anteprima</strong><button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button></div>
+      <div class="lightbox-body"><img id="lightbox-img" src="" alt="Anteprima prodotto" /></div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    function copyAddr(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const origHtml = btn.innerHTML;
+      const done = () => {
+        btn.classList.add('copied');
+        const isEn = document.body.classList.contains('lang-en');
+        btn.textContent = isEn ? 'Copied!' : 'Copiato!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = origHtml;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

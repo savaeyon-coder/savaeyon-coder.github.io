@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Time Tracker - free time tracking for freelance jobs</title>
+  <meta name="description" content="Free, private time tracker for freelance jobs and client projects. Runs in your browser, stores data locally, exports CSV.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Job Time Tracker</h1>
+    <p class="tagline">Track hours per job or client project. Everything stays in your browser (local storage); nothing is uploaded.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="jobs-title">
+      <h2 id="jobs-title">Jobs</h2>
+      <form id="job-form" class="row">
+        <label>Job name <input id="job-name" required maxlength="80" placeholder="Website redesign"></label>
+        <label>Client <input id="job-client" maxlength="80" placeholder="Client A"></label>
+        <label>Hourly rate <input id="job-rate" inputmode="decimal" placeholder="40"></label>
+        <button type="submit">Add job</button>
+      </form>
+      <div id="jobs"></div>
+    </section>
+
+    <section class="card" aria-labelledby="timer-title">
+      <h2 id="timer-title">Timer</h2>
+      <div class="row">
+        <label>Job <select id="timer-job"></select></label>
+        <button id="start-btn" type="button">Start</button>
+        <button id="stop-btn" type="button" disabled>Stop</button>
+        <span id="elapsed" class="elapsed" aria-live="polite">0h 00m 00s</span>
+      </div>
+      <label class="block">Note for the running timer <input id="timer-note" maxlength="200" placeholder="Optional"></label>
+    </section>
+
+    <section class="card" aria-labelledby="manual-title">
+      <h2 id="manual-title">Add time manually</h2>
+      <form id="manual-form" class="row">
+        <label>Job <select id="manual-job"></select></label>
+        <label>Date <input id="manual-date" type="date" required></label>
+        <label>Minutes <input id="manual-minutes" inputmode="decimal" required placeholder="90"></label>
+        <label>Note <input id="manual-note" maxlength="200" placeholder="Optional"></label>
+        <button type="submit">Add entry</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="summary-title">
+      <h2 id="summary-title">Summary per job</h2>
+      <div id="summary"></div>
+    </section>
+
+    <section class="card" aria-labelledby="entries-title">
+      <h2 id="entries-title">Time entries</h2>
+      <div class="row">
+        <button id="export-csv" type="button">Export CSV</button>
+        <button id="export-json" type="button">Backup (JSON)</button>
+        <label class="file">Restore backup <input id="import-json" type="file" accept="application/json"></label>
+      </div>
+      <div id="entries"></div>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+
+  <footer>
+    <p>Free and open source (MIT). <a href="https://github.com/savaeyon-coder/job-time-tracker">Source on GitHub</a>.</p>
+    <p>Need a ready-made Excel version? See the <a href="https://savaeyon-coder.github.io/">SAVAELYON tools</a>: DP-003 quote builder &amp; job tracker, and SVC-COM-01 cash-flow dashboard.</p>
+  </footer>
+
+  <script src="tracker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
