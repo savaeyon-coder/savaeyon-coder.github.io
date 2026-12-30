@@ -24,7 +24,7 @@ jobs:
               dst = Path('assets/img') / name
               if dst.exists():
                   raise SystemExit('Destination already exists: ' + str(dst))
-              data = base64.b64decode(src.read_text(), validate=True)
+              data = base64.b64decode(''.join(src.read_text().split()), validate=True)
               sha = hashlib.sha1(b'blob ' + str(len(data)).encode() + bytes([0]) + data).hexdigest()
               if sha != expected:
                   raise SystemExit('Integrity check failed: ' + name)
