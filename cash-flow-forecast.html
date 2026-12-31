@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 13-Week Cash Flow Forecast for Freelancers and Small Businesses — SAVAELYON</title>
+<meta name="description" content="Plan 13 weeks of business cash flow in USD, EUR or GBP. See weekly closing balances, spot shortfalls and export a CSV. Free, private and no sign-up.">
+<link rel="canonical" href="https://savaeyon-coder.github.io/cash-flow-forecast.html">
+<link rel="alternate" hreflang="en" href="https://savaeyon-coder.github.io/cash-flow-forecast.html">
+<link rel="alternate" hreflang="it" href="https://savaeyon-coder.github.io/previsione-cassa.html">
+<link rel="alternate" hreflang="x-default" href="https://savaeyon-coder.github.io/cash-flow-forecast.html">
+<meta property="og:title" content="Free 13-Week Cash Flow Forecast — SAVAELYON">
+<meta property="og:description" content="See your cash position for the next 13 weeks and find potential shortfalls early.">
+<meta property="og:url" content="https://savaeyon-coder.github.io/cash-flow-forecast.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#182b2a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:#086b60}main{max-width:1080px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:8px 0 20px;font-size:.94rem}nav .brand{font-weight:800;letter-spacing:.08em;color:#123c38;text-decoration:none;margin-right:auto}
+.hero{background:linear-gradient(125deg,#103e3a,#176c60);color:#fff;border-radius:20px;padding:34px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:8px 0 14px}.hero p{max-width:720px;margin:0;color:#e8f5f1}.eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;font-weight:700}
+section.card,.product{background:#fff;border:1px solid #dce5e1;border-radius:16px;padding:24px;margin-top:20px}h2{margin:0 0 8px;font-size:1.35rem;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+input,select{width:100%;padding:10px 12px;border:1px solid #b9c9c3;border-radius:8px;background:#fff;color:#182b2a;font:inherit}input:focus,select:focus,button:focus-visible{outline:3px solid #e0a82e;outline-offset:1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.stat{background:#fff;border:1px solid #dce5e1;border-radius:14px;padding:18px}.stat span{display:block;color:#526662;font-size:.85rem}.stat strong{display:block;font-size:1.55rem;margin-top:4px;overflow-wrap:anywhere}
+.note{font-size:.9rem;color:#526662}.error{color:#a52222;font-weight:600}.tablewrap{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:710px;font-size:.94rem}th,td{padding:9px 8px;border-bottom:1px solid #e2e9e6;text-align:right;white-space:nowrap}th{background:#edf4f1;font-size:.82rem}th:first-child,td:first-child{text-align:left}td input{max-width:135px;padding:7px 9px;text-align:right;margin-left:auto}tr.low td{background:#fff0ed}.negative{color:#ad2e25}.pill{display:inline-block;font-size:.78rem;border-radius:20px;padding:2px 8px;background:#e8f4ed;color:#17633b}.low .pill{background:#fbd8d1;color:#982d21}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{font:inherit;font-weight:600;border:1px solid #176c60;border-radius:8px;padding:10px 16px;background:#fff;color:#125e54;cursor:pointer}button.primary{background:#176c60;color:#fff}.product{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:20px}.product img{width:100%;height:auto;border-radius:12px;border:1px solid #e2e9e6}svg{display:block;width:100%;height:auto;margin-top:12px}footer{padding:24px 0;color:#526662;font-size:.88rem}#status{min-height:1.5em;margin:10px 0 0}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.product{grid-template-columns:1fr}.hero,section.card,.product{padding:20px}.stat strong{font-size:1.2rem}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Main navigation"><a class="brand" href="https://savaeyon-coder.github.io/">SAVAELYON</a><a href="https://savaeyon-coder.github.io/blog/en/small-business-cash-flow-forecast.html">Cash flow guide</a><a href="https://github.com/savaeyon-coder/cashflow-forecast-13-weeks">Source code</a><a href="https://savaeyon-coder.github.io/previsione-cassa.html" hreflang="it" lang="it">Italiano</a></nav>
+<header class="hero"><div class="eyebrow">Free tool for freelancers and small businesses</div><h1>13-week cash flow forecast</h1><p>Find out when your cash may run low before it happens. No sign-up required: calculations run in your browser, and your figures stay on your device.</p></header>
+
+<section class="card" aria-labelledby="setup">
+<h2 id="setup">Your starting figures</h2>
+<p class="note">The prefilled values are an illustrative example. Replace them with your own figures.</p>
+<div class="grid">
+<div><label for="currency">Currency</label><select id="currency"><option value="USD">USD — US dollar</option><option value="EUR">EUR — euro</option><option value="GBP">GBP — British pound</option></select></div>
+<div><label for="start">First week starts</label><input id="start" type="date"></div>
+<div><label for="s0">Opening cash balance</label><input id="s0" type="number" step="0.01" value="5000"></div>
+<div><label for="min">Minimum cash buffer</label><input id="min" type="number" min="0" step="0.01" value="2000"></div>
+<div><label for="fi">Recurring weekly income</label><input id="fi" type="number" min="0" step="0.01" value="1200"></div>
+<div><label for="fo">Recurring weekly expenses</label><input id="fo" type="number" min="0" step="0.01" value="1000"></div>
+</div>
+<p class="note">Changing currency only changes the symbol; it does not convert amounts. Enter all figures in one currency.</p>
+<p id="error" class="error" role="alert"></p>
+</section>
+
+<div class="stats" aria-live="polite">
+<div class="stat"><span>Balance after 13 weeks</span><strong id="closing">—</strong></div>
+<div class="stat"><span>Lowest balance</span><strong id="lowest">—</strong><span id="lowestWhen"></span></div>
+<div class="stat"><span>First week below buffer</span><strong id="firstLow">—</strong></div>
+<div class="stat"><span>Largest buffer shortfall</span><strong id="shortfall">—</strong></div>
+</div>
+
+<section class="card" aria-labelledby="chartTitle"><h2 id="chartTitle">Projected closing cash</h2><p class="note">Green: at or above your buffer. Red: below your buffer. Dashed line: minimum cash buffer.</p><svg id="chart" viewBox="0 0 960 240" role="img" aria-label="Bar chart of projected closing cash for 13 weeks"></svg></section>
+
+<section class="card" aria-labelledby="weekly">
+<h2 id="weekly">Weekly forecast</h2>
+<p class="note">Add one-off invoices, taxes, rent and supplier payments in the week you expect the money to move.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Week</th><th scope="col">Total income</th><th scope="col">Extra income</th><th scope="col">Extra expenses</th><th scope="col">Total expenses</th><th scope="col">Net cash flow</th><th scope="col">Closing balance</th><th scope="col">Status</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<div class="actions"><button class="primary" type="button" id="csv">Download CSV</button><button type="button" id="sv">Save in this browser</button><button type="button" id="rs">Reset and delete saved data</button></div>
+<p id="status" class="note" role="status"></p>
+<p class="note">Closing balance = previous balance + recurring income + extra income − recurring expenses − extra expenses. This is a planning estimate, not financial or accounting advice.</p>
+</section>
+
+<div class="product">
+<img src="https://savaeyon-coder.github.io/assets/preview-dashboard.png" alt="Preview of a SAVAELYON business dashboard" loading="lazy">
+<div><div class="eyebrow">More from SAVAELYON</div><h2>Manage quotes, projects and cash in one place</h2><p>Explore SAVAELYON business templates, including the DP-003 quote and project tracker in Italian, or try the free time tracker.</p><p><a href="https://savaeyon-coder.github.io/">Browse SAVAELYON templates</a> · <a href="https://savaeyon-coder.github.io/job-time-tracker/">Open-source time tracker</a></p></div>
+</div>
+<footer>© 2026 SAVAELYON · <a href="https://github.com/savaeyon-coder/cashflow-forecast-13-weeks">MIT-licensed source code</a> · <a href="https://savaeyon-coder.github.io/privacy.html">Privacy</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+const W=13,K="savaelyon-cashflow-en-v1",$=id=>document.getElementById(id);
+const ids=["currency","start","s0","min","fi","fo"];
+for(let w=1;w<=W;w++){
+ const tr=document.createElement("tr");tr.id="r"+w;
+ tr.innerHTML='<td id="d'+w+'"></td><td id="ti'+w+'"></td><td><input type="number" min="0" step="0.01" value="0" id="i'+w+'" aria-label="Extra income, week '+w+'"></td><td><input type="number" min="0" step="0.01" value="0" id="o'+w+'" aria-label="Extra expenses, week '+w+'"></td><td id="to'+w+'"></td><td id="n'+w+'"></td><td id="b'+w+'"></td><td id="st'+w+'"></td>';
+ $("tb").appendChild(tr);ids.push("i"+w,"o"+w);
+}
+const now=new Date();
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+$("start").value=iso(now);
+try{
+ const saved=JSON.parse(localStorage.getItem(K)||"null");
+ if(saved&&typeof saved==="object")ids.forEach(id=>{if(typeof saved[id]==="string")$(id).value=saved[id];});
+}catch(e){}
+let rows=[],valid=false;
+function money(cents){return new Intl.NumberFormat("en-US",{style:"currency",currency:$("currency").value}).format(cents/100);}
+function dateFor(w){
+ const p=$("start").value.split("-").map(Number);
+ return new Date(Date.UTC(p[0],p[1]-1,p[2]+(w-1)*7));
+}
+function calc(){
+ let errors=[];
+ const vals={};
+ ids.filter(id=>id!=="currency"&&id!=="start").forEach(id=>{
+  const el=$(id), raw=el.value.trim(), v=Number(raw);
+  const bad=raw===""||!Number.isFinite(v)||Math.abs(v)>1e9||(id!=="s0"&&v<0);
+  el.setAttribute("aria-invalid",bad?"true":"false");
+  if(bad)errors.push(id);
+  vals[id]=Math.round(v*100);
+ });
+ if(!$("start").value||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test($("start").value))errors.push("start");
+ if(!["USD","EUR","GBP"].includes($("currency").value))$("currency").value="USD";
+ valid=errors.length===0;
+ $("csv").disabled=!valid;$("sv").disabled=!valid;
+ if(!valid){
+  $("error").textContent="Enter a start date and valid amounts within 1 billion. Only the opening balance can be negative.";
+  ["closing","lowest","firstLow","shortfall"].forEach(id=>$(id).textContent="—");
+  $("lowestWhen").textContent="";$("chart").innerHTML="";
+  for(let w=1;w<=W;w++){["ti","to","n","b","st"].forEach(k=>$(k+w).textContent="—");$("r"+w).className="";}
+  rows=[];return;
+ }
+ $("error").textContent="";
+ let balance=vals.s0,lowest=balance,lowestWeek=0,first=null,shortfall=Math.max(0,vals.min-balance);
+ rows=[];
+ for(let w=1;w<=W;w++){
+  const opening=balance,income=vals.fi+vals["i"+w],expenses=vals.fo+vals["o"+w],net=income-expenses;
+  balance=opening+net;
+  const dt=dateFor(w),low=balance<vals.min;
+  if(balance<lowest){lowest=balance;lowestWeek=w;}
+  if(low&&first===null)first=w;
+  shortfall=Math.max(shortfall,vals.min-balance);
+  const set=(k,v)=>$(k+w).textContent=v;
+  set("d","Week "+w+" · "+new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"}).format(dt));
+  set("ti",money(income));set("to",money(expenses));set("n",money(net));set("b",money(balance));
+  $("st"+w).innerHTML='<span class="pill">'+(low?"Below buffer":"OK")+"</span>";
+  $("r"+w).className=low?"low":"";
+  rows.push({week:w,date:dt.toISOString().slice(0,10),opening,income,expenses,net,closing:balance,low});
+ }
+ $("closing").textContent=money(balance);
+ $("lowest").textContent=money(lowest);
+ $("lowestWhen").textContent=lowestWeek?"At the end of week "+lowestWeek:"Opening balance";
+ $("firstLow").textContent=first===null?"None":"Week "+first;
+ $("shortfall").textContent=money(shortfall);
+ draw(vals.min);
+}
+function draw(min){
+ const values=rows.map(r=>r.closing);
+ const hi=Math.max(1,min,...values),lo=Math.min(0,min,...values);
+ const top=16,bottom=208,y=v=>top+(hi-v)/(hi-lo)*(bottom-top);
+ let svg='<line x1="20" x2="940" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#8ba09a"/>';
+ rows.forEach((r,i)=>{
+  const x=30+i*70,y1=y(r.closing),y0=y(0);
+  svg+='<rect x="'+x+'" y="'+Math.min(y1,y0)+'" width="48" height="'+Math.max(1,Math.abs(y1-y0))+'" rx="3" fill="'+(r.low?"#cf6558":"#258675")+'"><title>Week '+r.week+": "+money(r.closing).replace(/</g,"")+"</title></rect>";
+  svg+='<text x="'+(x+24)+'" y="231" text-anchor="middle" font-size="13" fill="#526662">W'+r.week+"</text>";
+ });
+ svg+='<line x1="20" x2="940" y1="'+y(min)+'" y2="'+y(min)+'" stroke="#8b651b" stroke-width="2" stroke-dasharray="7 5"/>';
+ $("chart").innerHTML=svg;
+}
+$("csv").onclick=()=>{
+ if(!valid)return;
+ const n=c=>(c/100).toFixed(2);
+ const data=[["week","week_start","currency","opening","total_income","total_expenses","net_cash_flow","closing","below_buffer"]];
+ rows.forEach(r=>data.push([r.week,r.date,$("currency").value,n(r.opening),n(r.income),n(r.expenses),n(r.net),n(r.closing),r.low?"yes":"no"]));
+ const sep=String.fromCharCode(13,10);
+ const url=URL.createObjectURL(new Blob([data.map(r=>r.join(",")).join(sep)+sep],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="cash-flow-forecast-13-weeks.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("sv").onclick=()=>{
+ if(!valid)return;
+ try{const d={};ids.forEach(id=>d[id]=$(id).value);localStorage.setItem(K,JSON.stringify(d));$("status").textContent="Saved in this browser.";}
+ catch(e){$("status").textContent="This browser could not save your data. You can still download the CSV.";}
+};
+$("rs").onclick=()=>{
+ try{localStorage.removeItem(K);location.reload();}
+ catch(e){$("status").textContent="This browser could not delete saved data.";}
+};
+ids.forEach(id=>{$(id).addEventListener("input",()=>{$("status").textContent="";calc();});$(id).addEventListener("change",calc);});
+calc();
+})();
+</script>
+</body>
+</html>
