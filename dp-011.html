@@ -587,6 +587,19 @@
   <meta name="theme-color" content="#070a12" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
+  <style id="paypal-styles">
+    a.btn.btn-paypal { background: #ffc439; color: #003087; border: 1px solid #ffc439; font-weight: 700; text-decoration: none; }
+    a.btn.btn-paypal:hover { background: #ffd76e; color: #003087; }
+    a.btn.btn-paypal:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .paypal-checkout { margin: 0 0 18px; border-color: rgba(255,196,57,.65); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .paypal-details { flex: 1 1 380px; min-width: 0; }
+    .paypal-details p { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+    .paypal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .paypal-inline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--card-border); text-align: left; }
+    .paypal-inline .btn { width: 100%; display: flex; justify-content: center; }
+    .paypal-inline p { margin: 8px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+    .wallet-head { flex-wrap: wrap; }
+  </style>
 </head>
 <body>
   <header>
@@ -597,7 +610,7 @@
         <a href="index.html#nuovi-template"><span data-lang="it">Nuovi template</span><span data-lang="en">New templates</span></a>
         <a href="guide.html"><span data-lang="it">Guide gratuite</span><span data-lang="en">Free guides</span></a>
         <a href="blog/">Blog</a>
-        <a href="#acquista"><span data-lang="it">Acquista in USDC</span><span data-lang="en">Buy with USDC</span></a>
+        <a href="#acquista"><span data-lang="it">Acquista</span><span data-lang="en">Buy now</span></a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button class="lang-btn active" id="btn-it" type="button" onclick="setLang('it')">IT</button>
@@ -674,11 +687,19 @@
     <section id="acquista">
       <div class="container">
         <div class="section-head">
-          <div class="section-eyebrow"><span data-lang="it">Checkout diretto · Zero intermediari</span><span data-lang="en">Direct Checkout · Zero Middlemen</span></div>
-          <h2><span data-lang="it">Acquista in USDC (Base / Polygon / Solana)</span><span data-lang="en">Buy with USDC (Base / Polygon / Solana)</span></h2>
+          <div class="section-eyebrow"><span data-lang="it">Checkout diretto · USDC o PayPal</span><span data-lang="en">Direct Checkout · USDC or PayPal</span></div>
+          <h2><span data-lang="it">Acquista con USDC (Base / Polygon / Solana) o PayPal</span><span data-lang="en">Buy with USDC (Base / Polygon / Solana) or PayPal</span></h2>
           <p><span data-lang="it">Invia l'importo esatto in USDC sull'indirizzo della rete che preferisci, poi invia l'hash della transazione a <strong>savaeyon@gmail.com</strong> per la verifica on-chain e la consegna del pacchetto.</span><span data-lang="en">Send the exact USDC amount to your preferred network address below, then email your transaction hash to <strong>savaeyon@gmail.com</strong> for on-chain verification and delivery.</span></p>
         </div>
-        <div class="checkout-grid">
+        <div class="wallet-card paypal-checkout" id="paypal">
+          <div class="paypal-details">
+            <div class="wallet-head"><h3><span data-lang="it">Paga con PayPal</span><span data-lang="en">Pay with PayPal</span></h3><span class="net-pill">PayPal · USD</span></div>
+            <p><span data-lang="it">Pagamento alternativo per <code>DP-011</code>: <strong>19,90 USD</strong>.</span><span data-lang="en">Alternative payment for <code>DP-011</code>: <strong>19.90 USD</strong>.</span></p>
+            <p><span data-lang="it">Nella nota del pagamento PayPal scrivi il codice prodotto <code>DP-011</code> e la tua email. SAVAELYON (savaeyon@gmail.com) ti invierà il prodotto via email all'indirizzo indicato entro 24 ore dopo la verifica del pagamento.</span><span data-lang="en">In the PayPal payment note, write the product code <code>DP-011</code> and your email address. SAVAELYON (savaeyon@gmail.com) will email the product to that address within 24 hours after verifying the payment.</span></p>
+          </div>
+          <div class="paypal-actions"><a class="btn btn-paypal" href="https://paypal.me/Savaelyon/19.90USD" target="_blank" rel="noopener noreferrer"><span data-lang="it">Paga con PayPal — 19,90 USD</span><span data-lang="en">Pay with PayPal — 19.90 USD</span></a></div>
+        </div>
+                <div class="checkout-grid">
           <div class="wallet-card">
             <div class="wallet-head"><h3>USDC — Base / Polygon (EVM)</h3><span class="net-pill">Base · Polygon</span></div>
             <p style="font-size:0.86rem;color:var(--muted);"><span data-lang="it">Indirizzo EVM compatibile con <strong>USDC su Base</strong> e <strong>USDC su Polygon</strong>.</span><span data-lang="en">EVM address compatible with <strong>USDC on Base</strong> and <strong>USDC on Polygon</strong>.</span></p>
@@ -706,7 +727,7 @@
           <div class="step"><div class="step-num">3</div><h4><span data-lang="it">Verifica on-chain e consegna</span><span data-lang="en">On-chain verification &amp; delivery</span></h4>
             <p><span data-lang="it">Verifichiamo la transazione su blockchain e ti inviamo via email il pacchetto completo (file Google Fogli / Excel pulito e di esempio, CSV Notion e guide). La consegna è manuale dopo la verifica.</span><span data-lang="en">We verify the transaction on-chain and email you the complete package (clean and example Google Sheets / Excel files, Notion CSVs and guides). Delivery is manual after verification.</span></p></div>
         </div>
-        <div class="notice"><span data-lang="it"><strong>Avviso importante:</strong> invia esclusivamente <strong>USDC</strong> sulle reti supportate (Base, Polygon o Solana). I file consegnati sono strumenti operativi di organizzazione e controllo: non costituiscono consulenza fiscale, legale o finanziaria. Per domande prima dell'acquisto scrivi a <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span><span data-lang="en"><strong>Important notice:</strong> send only <strong>USDC</strong> on supported networks (Base, Polygon, or Solana). Delivered spreadsheets are operational organization tools and do not constitute tax, legal, or financial advice. For pre-purchase questions, contact <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span></div>
+        <div class="notice"><span data-lang="it"><strong>Avviso importante:</strong> per i pagamenti in criptovaluta invia esclusivamente <strong>USDC</strong> sulle reti supportate (Base, Polygon o Solana). I file consegnati sono strumenti operativi di organizzazione e controllo: non costituiscono consulenza fiscale, legale o finanziaria. Per domande prima dell'acquisto scrivi a <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span><span data-lang="en"><strong>Important notice:</strong> for crypto payments, send only <strong>USDC</strong> on supported networks (Base, Polygon, or Solana). Delivered spreadsheets are operational organization tools and do not constitute tax, legal, or financial advice. For pre-purchase questions, contact <a href="mailto:savaeyon@gmail.com" style="color:#fff;text-decoration:underline;">savaeyon@gmail.com</a>.</span></div>
       </div>
     </section>
   </main>
