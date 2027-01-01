@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sollecito di pagamento per fatture scadute — generatore gratuito | SAVAELYON</title>
+<meta name="description" content="Genera gratis un sollecito di pagamento cortese o più deciso per una fattura scaduta, calcolando giorni di ritardo e importo residuo. Italiano e inglese, senza registrazione.">
+<link rel="canonical" href="https://savaeyon-coder.github.io/sollecito-pagamento.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generatore gratuito di solleciti di pagamento | SAVAELYON">
+<meta property="og:description" content="Prepara un promemoria di pagamento in italiano o inglese. I dati restano nel tuo browser.">
+<meta property="og:url" content="https://savaeyon-coder.github.io/sollecito-pagamento.html">
+<meta property="og:image" content="https://savaeyon-coder.github.io/assets/dp-006-preview-registro.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Generatore di solleciti di pagamento SAVAELYON","url":"https://savaeyon-coder.github.io/sollecito-pagamento.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["it","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a12;color:#e8edf7;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8ec5ff}.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid #263047;background:#0b1020}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px}
+.brand{font-weight:800;letter-spacing:.12em;color:#fff;text-decoration:none}.langs{display:flex;gap:8px}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #3b4966;background:#141d31;color:#fff;padding:10px 15px;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}
+button:hover,.btn:hover{border-color:#8ec5ff}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+button[aria-pressed=true],.primary{background:#ffc439;color:#111827;border-color:#ffc439;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:44px 0 26px}.eyebrow{color:#ffc439;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:10px 0 14px}h2{margin:0 0 18px;font-size:1.35rem}
+.muted,small{color:#b3bfd3}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:#101729;border:1px solid #293550;border-radius:18px;padding:24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:.9rem;font-weight:600}
+.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;margin-top:6px;border:1px solid #3b4966;border-radius:9px;background:#080d19;color:#fff;padding:10px 11px;font:inherit;color-scheme:dark}
+textarea{min-height:330px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.metric{background:#18233b;border-radius:12px;padding:13px}
+.metric strong{display:block;font-size:1.45rem;color:#fff;overflow-wrap:anywhere}.metric span{font-size:.85rem;color:#b3bfd3}
+#error{color:#ffb4a8;min-height:1.2em;margin:10px 0 0}#status{min-height:1.5em;margin:10px 0 0;font-size:.9rem}
+.product{margin:30px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.product img{width:100%;height:auto;border-radius:12px;background:#fff;display:block}
+.price{font-size:1.6rem;font-weight:800;margin:14px 0}.paypal{background:#ffc439;color:#003087;border-color:#ffc439;font-weight:700}
+footer{border-top:1px solid #263047;padding:24px 0;margin-top:36px;color:#b3bfd3;font-size:.9rem}
+@media(max-width:780px){.layout,.product{grid-template-columns:1fr}.panel{padding:18px}.hero{padding-top:30px}}
+@media(max-width:430px){.fields,.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Navigazione"><a class="brand" href="./">SAVAELYON</a><div class="langs"><button type="button" id="it" aria-pressed="true">IT</button><button type="button" id="en" aria-pressed="false">EN</button></div></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow" data-t="eyebrow">Gratis · Italiano e inglese</div>
+<h1 data-t="title">Generatore di solleciti di pagamento</h1>
+<p class="muted" data-t="intro">Prepara un messaggio per una fattura non pagata. Lo strumento calcola l'importo residuo dopo eventuali acconti e i giorni di ritardo.</p>
+<small data-t="privacy">Nessuna registrazione. I dati restano in questa pagina e non vengono salvati né inviati; sei tu a decidere se inviare il messaggio.</small>
+</section>
+<div class="layout">
+<form class="panel" id="form" novalidate>
+<h2 data-t="details">Dati della fattura</h2>
+<div class="fields">
+<label class="full"><span data-t="client">Cliente</span><input id="client" maxlength="120" autocomplete="off"></label>
+<label><span data-t="invoice">Numero fattura</span><input id="invoice" maxlength="60" autocomplete="off"></label>
+<label><span data-t="due">Data di scadenza</span><input id="due" type="date"></label>
+<label><span data-t="total">Importo totale</span><input id="total" inputmode="decimal" placeholder="100,00" autocomplete="off"></label>
+<label><span data-t="paid">Già pagato</span><input id="paid" inputmode="decimal" value="0" autocomplete="off"></label>
+<label><span data-t="currency">Valuta</span><select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label>
+<label><span data-t="tone">Tipo di messaggio</span><select id="tone"><option value="friendly">Promemoria cortese</option><option value="firm">Secondo sollecito</option></select></label>
+<label class="full"><span data-t="newdate">Data richiesta per il pagamento (facoltativa)</span><input id="newdate" type="date"></label>
+<label class="full"><span data-t="sender">La tua firma</span><input id="sender" maxlength="120" autocomplete="off"></label>
+</div>
+<div id="error" role="alert"></div>
+<div class="actions"><button class="primary" type="submit" data-t="generate">Genera messaggio</button><button type="button" id="example" data-t="example">Prova un esempio</button></div>
+</form>
+<section class="panel" aria-labelledby="outh">
+<h2 id="outh" data-t="result">Il tuo messaggio</h2>
+<div class="summary"><div class="metric"><span data-t="remaining">Importo residuo</span><strong id="remaining">—</strong></div><div class="metric"><span data-t="delay">Ritardo</span><strong id="delay">—</strong></div></div>
+<label><span data-t="subject">Oggetto</span><input id="subject" maxlength="240"></label>
+<label style="margin-top:14px"><span data-t="message">Messaggio (modificabile)</span><textarea id="message"></textarea></label>
+<div class="actions"><button class="primary" type="button" id="copy" disabled data-t="copy">Copia messaggio</button><a class="btn" id="mail" aria-disabled="true" data-t="mail">Apri nel programma email</a></div>
+<p id="status" role="status"></p>
+<small data-t="disclaimer">Messaggio generico: non è una diffida legale e non calcola interessi di mora. Prima di inviarlo, verifica che il cliente non abbia già pagato.</small>
+</section>
+</div>
+<section class="panel product">
+<img src="assets/dp-006-preview-registro.png" alt="Anteprima del registro fatture DP-006 con dati di esempio" id="preview" loading="lazy" width="1553" height="436">
+<div>
+<div class="eyebrow">DP-006 · Excel senza macro</div>
+<h2 data-t="productTitle">Segui tutte le fatture e gli incassi</h2>
+<p data-t="productText">Il Registro Fatture per Freelancer (Regime Forfettario) ti aiuta a registrare le fatture emesse, individuare quelle scadute e confrontare emesso e incassato mese per mese.</p>
+<div class="price">8,90 USD / 8,90 USDC</div>
+<div class="actions"><a class="btn primary" href="dp-006.html" data-t="seeProduct">Vedi dettagli e anteprime</a><a class="btn btn-secondary" href="dp-006.html#acquista" data-t="buy">Acquista DP-006</a></div>
+<p><small data-t="delivery">Pagamento PayPal o USDC. Consegna via email dopo la verifica del pagamento.</small></p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© 2027 SAVAELYON · <a href="./" data-t="home">Vetrina</a> · <a href="previsione-cassa.html" id="cash" data-t="cash">Previsione di cassa</a> · <a href="privacy.html" data-t="priv">Privacy</a> · <a href="termini.html" data-t="terms">Termini</a></div></footer>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const T = {
+it:{eyebrow:"Gratis · Italiano e inglese",title:"Generatore di solleciti di pagamento",intro:"Prepara un messaggio per una fattura non pagata. Lo strumento calcola l'importo residuo dopo eventuali acconti e i giorni di ritardo.",privacy:"Nessuna registrazione. I dati restano in questa pagina e non vengono salvati né inviati; sei tu a decidere se inviare il messaggio.",details:"Dati della fattura",client:"Cliente",invoice:"Numero fattura",due:"Data di scadenza",total:"Importo totale",paid:"Già pagato",currency:"Valuta",tone:"Tipo di messaggio",newdate:"Data richiesta per il pagamento (facoltativa)",sender:"La tua firma",generate:"Genera messaggio",example:"Prova un esempio",result:"Il tuo messaggio",remaining:"Importo residuo",delay:"Ritardo",subject:"Oggetto",message:"Messaggio (modificabile)",copy:"Copia messaggio",mail:"Apri nel programma email",disclaimer:"Messaggio generico: non è una diffida legale e non calcola interessi di mora. Prima di inviarlo, verifica che il cliente non abbia già pagato.",productTitle:"Segui tutte le fatture e gli incassi",productText:"Il Registro Fatture per Freelancer (Regime Forfettario) ti aiuta a registrare le fatture emesse, individuare quelle scadute e confrontare emesso e incassato mese per mese.",seeProduct:"Vedi dettagli e anteprime",buy:"Acquista DP-006",delivery:"Pagamento PayPal o USDC. Consegna via email dopo la verifica del pagamento.",home:"Vetrina",cash:"Previsione di cassa",priv:"Privacy",terms:"Termini"},
+en:{eyebrow:"Free · Italian and English",title:"Invoice payment reminder generator",intro:"Prepare a message for an unpaid invoice. The tool calculates the remaining balance after partial payments and the number of days overdue.",privacy:"No registration. Your data stays on this page and is neither saved nor transmitted; you decide whether to send the message.",details:"Invoice details",client:"Client",invoice:"Invoice number",due:"Due date",total:"Total amount",paid:"Already paid",currency:"Currency",tone:"Message type",newdate:"Requested payment date (optional)",sender:"Your signature",generate:"Generate message",example:"Try an example",result:"Your message",remaining:"Remaining balance",delay:"Overdue",subject:"Subject",message:"Message (editable)",copy:"Copy message",mail:"Open in email app",disclaimer:"Generic message: this is not a legal demand and does not calculate late-payment interest. Check that the client has not already paid before sending.",productTitle:"Keep track of all invoices and payments",productText:"The Italian-focused Freelancer Invoice Register (flat-rate tax regime) helps you record issued invoices, identify overdue ones and compare amounts invoiced and collected each month.",seeProduct:"See details and previews",buy:"Buy DP-006",delivery:"PayPal or USDC payment. Delivered by email after payment verification.",home:"Store",cash:"Cash flow forecast",priv:"Privacy",terms:"Terms"}
+};
+let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "it";
+let ready = false;
+const say = (it,en) => lang === "it" ? it : en;
+const iso = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+function day(s){
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+ if(!m)return null;
+ const n=Date.UTC(+m[1],+m[2]-1,+m[3]);
+ return new Date(n).toISOString().slice(0,10)===s?n:null;
+}
+function cents(s){
+ const v=s.trim().replace(",",".");
+ if(!/^\d{1,9}(?:\.\d{1,2})?$/.test(v))return null;
+ const [a,b=""]=v.split(".");
+ return Number(a)*100+Number(b.padEnd(2,"0"));
+}
+function disable(){
+ ready=false;$("copy").disabled=true;$("mail").removeAttribute("href");$("mail").setAttribute("aria-disabled","true");
+}
+function clear(){
+ disable();$("subject").value="";$("message").value="";$("remaining").textContent="—";$("delay").textContent="—";$("error").textContent="";$("status").textContent="";
+}
+function err(it,en){clear();$("error").textContent=say(it,en);}
+function updateMail(){
+ if(!ready)return;
+ $("mail").href="mailto:?subject="+encodeURIComponent($("subject").value)+"&body="+encodeURIComponent($("message").value);
+ $("mail").setAttribute("aria-disabled","false");$("copy").disabled=false;
+}
+function generate(){
+ clear();
+ const client=$("client").value.trim(), inv=$("invoice").value.trim(), sender=$("sender").value.trim();
+ const due=day($("due").value), today=day(iso(new Date()));
+ const total=cents($("total").value), paid=cents($("paid").value || "0");
+ if(!client||!inv||!sender)return err("Inserisci cliente, numero fattura e la tua firma.","Enter the client, invoice number and your signature.");
+ if(due===null)return err("Inserisci una data di scadenza valida.","Enter a valid due date.");
+ if(total===null||total<=0||paid===null)return err("Inserisci importi validi, senza separatori delle migliaia e con al massimo due decimali.","Enter valid amounts without thousands separators and with at most two decimals.");
+ if(paid>total)return err("L'importo già pagato supera il totale della fattura.","The amount already paid exceeds the invoice total.");
+ const rest=total-paid;
+ const money=n=>new Intl.NumberFormat(lang==="it"?"it-IT":"en-GB",{style:"currency",currency:$("currency").value}).format(n/100);
+ const date=s=>new Intl.DateTimeFormat(lang==="it"?"it-IT":"en-GB",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"}).format(new Date(day(s)));
+ $("remaining").textContent=money(rest);
+ if(rest===0){$("status").textContent=say("La fattura risulta saldata: non serve un sollecito.","This invoice is fully paid: no reminder is needed.");return;}
+ const late=Math.round((today-due)/86400000);
+ $("delay").textContent=late>0?late+" "+(late===1?say("giorno","day"):say("giorni","days")):say("Non scaduta","Not overdue");
+ let when="";
+ const nd=$("newdate").value;
+ if(nd){
+   if(day(nd)===null||day(nd)<today)return err("La nuova data di pagamento deve essere oggi o una data futura.","The requested payment date must be today or a future date.");
+   when=say(" entro il "+date(nd)," by "+date(nd));
+ }
+ const firm=$("tone").value==="firm"&&late>0;
+ const amount=money(rest), dueText=date($("due").value);
+ let subject,body;
+ if(lang==="it"){
+   subject=(firm?"Secondo sollecito di pagamento":"Promemoria di pagamento")+" — fattura "+inv;
+   body="Gentile "+client+",\n\n";
+   if(late>0){
+     body+=firm?"torno a scriverLe perché, salvo errori o pagamenti nel frattempo effettuati, la fattura "+inv+", scaduta il "+dueText+", risulta ancora da saldare.":"Le scrivo per ricordarLe che la fattura "+inv+", scaduta il "+dueText+", risulta ancora da saldare.";
+   }else{
+     body+="ti ricordo che la fattura "+inv+(late===0?" scade oggi.":" scade il "+dueText+".");
+   }
+   if(paid>0)body+=" Grazie per il pagamento parziale di "+money(paid)+".";
+   body+=" L'importo residuo è "+amount+". La prego di effettuare il pagamento"+when+".";
+   body+="\n\n"+(firm?"Se ha inviato il pagamento, La prego di farmi avere la relativa conferma.":"Se ha già pagato, consideri questo messaggio come superato.");
+   body+=" Se c'è qualche problema con la fattura, me lo faccia sapere.\n\nCordiali saluti,\n"+sender;
+ }else{
+   subject=(firm?"Second payment reminder":"Payment reminder")+" — invoice "+inv;
+   body="Dear "+client+",\n\n";
+   if(late>0){
+     body+=firm?"I am following up again because invoice "+inv+", due on "+dueText+", still appears to be unpaid according to my records.":"This is a reminder that invoice "+inv+", due on "+dueText+", still appears to be unpaid.";
+   }else{
+     body+="This is a reminder that invoice "+inv+(late===0?" is due today.":" is due on "+dueText+".");
+   }
+   if(paid>0)body+=" Thank you for your partial payment of "+money(paid)+".";
+   body+=" The remaining balance is "+amount+". Please arrange payment"+when+".";
+   body+="\n\n"+(firm?"If you have sent the payment, please share the payment confirmation.":"If you have already paid, please disregard this message.");
+   body+=" If there is any issue with the invoice, please let me know.\n\nKind regards,\n"+sender;
+ }
+ $("subject").value=subject;$("message").value=body;ready=true;updateMail();
+ if($("tone").value==="firm"&&late<=0)$("status").textContent=say("La fattura non è ancora scaduta: ho preparato un promemoria cortese.","The invoice is not overdue: a friendly reminder was prepared.");
+}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T[lang][el.dataset.t]);
+ $("it").setAttribute("aria-pressed",String(lang==="it"));$("en").setAttribute("aria-pressed",String(lang==="en"));
+ $("tone").options[0].textContent=say("Promemoria cortese","Friendly reminder");
+ $("tone").options[1].textContent=say("Secondo sollecito","Second reminder");
+ $("total").placeholder=say("100,00","100.00");
+ $("preview").alt=say("Anteprima del registro fatture DP-006 con dati di esempio","Preview of the DP-006 invoice register with example data");
+ $("cash").href=lang==="it"?"previsione-cassa.html":"cash-flow-forecast.html";
+ document.title=T[lang].title+" | SAVAELYON";
+}
+for(const l of ["it","en"]) $(l).addEventListener("click",()=>{if(l===lang)return;const was=ready;lang=l;applyLang();if(was)generate();else clear();});
+$("form").addEventListener("submit",e=>{e.preventDefault();generate();});
+$("form").addEventListener("input",clear);
+$("form").addEventListener("change",clear);
+$("example").addEventListener("click",()=>{
+ const d=new Date();d.setDate(d.getDate()-14);
+ $("client").value=say("Cliente Esempio","Example Client");$("invoice").value="2026-042";$("due").value=iso(d);
+ $("total").value=say("1200,00","1200.00");$("paid").value="200";$("currency").value="EUR";$("tone").value="friendly";$("newdate").value="";$("sender").value=say("Mario Esempio","Alex Example");
+ generate();
+});
+$("subject").addEventListener("input",updateMail);$("message").addEventListener("input",updateMail);
+$("copy").addEventListener("click",async()=>{
+ if(!ready)return;
+ try{await navigator.clipboard.writeText(T[lang].subject+": "+$("subject").value+"\n\n"+$("message").value);$("status").textContent=say("Messaggio copiato.","Message copied.");}
+ catch{$("message").focus();$("message").select();$("status").textContent=say("Copia automatica non disponibile: copia il testo selezionato.","Automatic copy unavailable: copy the selected text.");}
+});
+applyLang();
+})();
+</script>
+</body>
+</html>
